@@ -31691,7 +31691,9 @@ async function main(argv) {
   console.log(HELP);
 }
 main(process.argv.slice(2)).catch((e) => {
-  console.error(String(e instanceof Error ? e.message : e));
+  const missing = e?.code === "ENOENT" && typeof e.path === "string" && !e.path.includes("/") && !e.path.includes("\\");
+  if (missing) console.error(`${e.path} is not installed. swac needs LibreOffice and poppler-utils: see "Install the requirements" in the README.`);
+  else console.error(String(e instanceof Error ? e.message : e));
   process.exit(1);
 });
 export {

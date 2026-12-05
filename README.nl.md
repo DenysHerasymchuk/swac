@@ -1,0 +1,144 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner.png">
+    <img src="assets/banner-light.png" alt="swac" width="640">
+  </picture>
+</p>
+<p align="center"><em>You bring the facts. It brings the fit.</em></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-20+-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 20+">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/esbuild-FFCF00?logo=esbuild&logoColor=black" alt="esbuild">
+  <img src="https://img.shields.io/badge/docx-2B579A?logo=microsoftword&logoColor=white" alt="docx">
+  <img src="https://img.shields.io/badge/LibreOffice-18A303?logo=libreoffice&logoColor=white" alt="LibreOffice">
+  <br>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/Codex-skill-000000?logo=openai&logoColor=white" alt="Codex skill">
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
+</p>
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
+</p>
+
+Skill en plugin die een CV en motivatiebrief op maat schrijft voor één specifieke vacature of bedrijf, en ze controleert zoals een applicant tracking system (ATS) dat doet, voordat je iets verstuurt. CV en brief hebben één vaste stijl. Bewerkbare DOCX- en PDF-sjablonen van beide, voor het fictieve personage John Pork, staan in [`templates/`](templates/) als je een eigen stijl wilt maken.
+
+## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Aan de slag"> Aan de slag
+
+Je hebt nodig:
+
+- **Node.js 20 of nieuwer**, om de meegeleverde CLI te draaien
+- **LibreOffice**, om DOCX naar PDF om te zetten
+- **poppler-utils** (`pdftotext`, `pdftoppm`, `pdffonts`), voor de ATS-check en de designcontrole
+- **Liberation Serif**, het lettertype van het sjabloon (zit op de meeste systemen bij LibreOffice)
+
+### 📦 Installeer de vereisten
+
+```sh
+
+# Ubuntu
+sudo apt install nodejs npm libreoffice-writer \
+  poppler-utils fonts-liberation2
+
+# Fedora
+sudo dnf install nodejs libreoffice-writer \
+  poppler-utils liberation-serif-fonts
+
+# macOS
+brew install node poppler
+brew install --cask libreoffice font-liberation
+
+# Windows
+winget install OpenJS.NodeJS.LTS TheDocumentFoundation.LibreOffice
+choco install poppler
+```
+
+### 🤖 Claude Code
+
+```sh
+/plugin marketplace add DenysHerasymchuk/swac
+/plugin install swac@swac
+```
+
+Gebruik daarna één keer `/swac:onboard` om je profiel op te bouwen, en `/swac:analyze` met een vacaturetekst.
+
+### 🧩 Codex
+
+```sh
+npx skills add DenysHerasymchuk/swac
+```
+
+Of kopieer `skills/swac` naar `~/.codex/skills/swac` en verwijs in je `AGENTS.md` ernaar (zie `AGENTS.md` in deze repo).
+
+### ⚙️ Configuratie (optioneel)
+
+Zonder config bewaart swac elke sollicitatie in een eigen map in de
+huidige map, zoals `./swac-cloud-junior-cloud-engineer/`. Wil je het
+ergens anders bewaren, voer dan uit:
+
+```sh
+swac init           # global: ~/.swac/config.yaml
+swac init --local   # this folder only: ./swac.yaml
+swac config         # show what swac will use here
+```
+
+Deze gebruiken het commando `swac`, zie [Alleen CLI](#-alleen-cli) hieronder.
+
+De config bepaalt de uitvoermap en de indeling ervan, bestandsnamen,
+welke formaten bewaard blijven, de plek van je profiel en de
+standaardwaarden. Een `./swac.yaml` gaat voor op de globale. Zie
+`templates/config.example.yaml`.
+
+### 💻 Alleen CLI
+
+Clone de repo en koppel het commando één keer (de bundel staat al in `dist/`):
+
+```sh
+git clone https://github.com/DenysHerasymchuk/swac
+cd swac && npm link
+```
+
+Daarna, vanuit elke map:
+
+```sh
+swac import my-cv.pdf --out profile.yaml
+swac render cv --company Acme --role Dev
+swac render letter --letter my-letter.json --company Acme --role Dev
+swac check acme-dev/John-Pork-CV.pdf --posting posting.md
+swac --help
+```
+
+Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pas de tekst aan om een brief te beginnen.
+
+`npm unlink -g swac` haalt het commando weer weg.
+
+## <img src="https://api.iconify.design/octicon/terminal-24.svg?color=%232F81F7" width="22" height="22" alt="Commando's"> Commando's
+
+| Commando               | Wat het doet                                                                 |
+| :-------------------- | :--------------------------------------------------------------------------- |
+| `/swac:onboard`       | Bouwt je profiel op uit een interview of een bestaand CV                      |
+| `/swac:analyze`       | Haalt harde eisen, trefwoorden en bedrijfsfeiten eruit, daarna een matchrapport         |
+| `/swac:cv`            | CV op maat (DOCX, PDF, tekst)                                                |
+| `/swac:cover-letter`  | Motivatiebrief in hetzelfde ontwerp, ook voor open sollicitaties           |
+| `/swac:check`         | ATS-scoreschatting en layoutcontrole voor elk CV als PDF of DOCX                    |
+| `/swac:review`        | Visuele design- en consistentiecontrole van een CV met bijbehorende brief                 |
+
+## <img src="https://api.iconify.design/octicon/workflow-24.svg?color=%232F81F7" width="22" height="22" alt="Hoe het werkt"> Hoe het werkt
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.png">
+    <img src="assets/how-it-works-light.png" alt="swac-stroom: vacature, analyse, match, jij keurt goed, renderen, controleren, één map" width="100%">
+  </picture>
+</p>
+
+- **Profiel**: je eigen YAML-bestand (`./profile.yaml` of `~/.swac/profile.yaml`), buiten de plugin, zodat updates je gegevens nooit overschrijven. Schema in `skills/swac/references/profile-schema.md`.
+- **Sjabloon**: één kolom, echte tekst, standaardkoppen, niets in kop- of voetteksten of tekstvakken. Details in `skills/swac/references/design-spec.md`.
+- **Niveaus**: de volgorde van de secties past zich aan je niveau aan (aan het begin van je loopbaan eerst opleiding, later eerst ervaring, bij senioren alleen de laatste 10 tot 12 jaar in detail).
+
+## Bijdragen
+
+Open een issue of een pull request. Houd voorbeeldgegevens fictief: het demoprofiel is *John Pork*, en er hoort geen echte persoonlijke data in deze repository.
+
+## Licentie
+
+Yo, deze repo valt onder de [MIT-licentie](LICENSE), veel plezier, gang.

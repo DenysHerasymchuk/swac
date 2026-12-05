@@ -16,6 +16,9 @@
   <img src="https://img.shields.io/badge/Codex-skill-000000?logo=openai&logoColor=white" alt="Codex skill">
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
 </p>
+<p align="center">
+  <a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
+</p>
 
 Skill and plugin that writes a tailored CV and cover letter for one specific job posting or company, and checks them like an applicant tracking system would before you send anything. The CV and the letter come in one fixed style. Editable DOCX and PDF templates of both, for the fictional persona John Pork, are in [`templates/`](templates/) if you want to build your own.
 
@@ -98,10 +101,12 @@ Then, from any folder:
 ```sh
 swac import my-cv.pdf --out profile.yaml
 swac render cv --company Acme --role Dev
-swac render letter --letter letter.json --company Acme --role Dev
+swac render letter --letter my-letter.json --company Acme --role Dev
 swac check acme-dev/John-Pork-CV.pdf --posting posting.md
 swac --help
 ```
+
+Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change the text to start a letter.
 
 `npm unlink -g swac` removes the command again.
 
