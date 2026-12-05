@@ -4,6 +4,7 @@
     <img src="assets/banner-light.png" alt="swac" width="640">
   </picture>
 </p>
+<p align="center"><em>It reads the posting. It keeps your facts. It writes the CV.</em></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-20+-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 20+">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
