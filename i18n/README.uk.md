@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner.png">
-    <img src="assets/banner-light.png" alt="swac" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner.png">
+    <img src="../assets/banner-light.png" alt="swac" width="640">
   </picture>
 </p>
 <p align="center"><em>You bring the facts. It brings the fit.</em></p>
@@ -17,10 +17,10 @@
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
 </p>
 <p align="center">
-  <a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
+  <a href="../README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
 </p>
 
-Навичка й плагін, що пише адаптоване резюме та супровідний лист під конкретну вакансію або компанію і перевіряє їх так, як це робить система відстеження кандидатів (ATS), ще до відправлення. Резюме й лист мають один фіксований стиль. Редаговані шаблони DOCX і PDF для обох документів, на прикладі вигаданого персонажа John Pork, лежать у [`templates/`](templates/), якщо хочете зробити власний стиль.
+Навичка й плагін, що пише адаптоване резюме та супровідний лист під конкретну вакансію або компанію і перевіряє їх так, як це робить система відстеження кандидатів (ATS), ще до відправлення. Резюме й лист мають один фіксований стиль. Редаговані шаблони DOCX і PDF для обох документів, на прикладі вигаданого персонажа John Pork, лежать у [`templates/`](../templates/), якщо хочете зробити власний стиль.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Початок роботи"> Початок роботи
 
@@ -125,8 +125,8 @@ swac --help
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.png">
-    <img src="assets/how-it-works-light.png" alt="схема swac: вакансія, аналіз, відповідність, ваше схвалення, рендер, перевірка, одна тека" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/how-it-works.png">
+    <img src="../assets/how-it-works-light.png" alt="схема swac: вакансія, аналіз, відповідність, ваше схвалення, рендер, перевірка, одна тека" width="100%">
   </picture>
 </p>
 
@@ -140,4 +140,4 @@ swac --help
 
 ## Ліцензія
 
-Йоу, цей репозиторій під [ліцензією MIT](LICENSE), розважайтеся, банда.
+Йоу, цей репозиторій під [ліцензією MIT](../LICENSE), розважайтеся, банда.

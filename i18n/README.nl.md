@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner.png">
-    <img src="assets/banner-light.png" alt="swac" width="640">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner.png">
+    <img src="../assets/banner-light.png" alt="swac" width="640">
   </picture>
 </p>
 <p align="center"><em>You bring the facts. It brings the fit.</em></p>
@@ -17,10 +17,10 @@
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
 </p>
 <p align="center">
-  <a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
+  <a href="../README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
 </p>
 
-Skill en plugin die een CV en motivatiebrief op maat schrijft voor één specifieke vacature of bedrijf, en ze controleert zoals een applicant tracking system (ATS) dat doet, voordat je iets verstuurt. CV en brief hebben één vaste stijl. Bewerkbare DOCX- en PDF-sjablonen van beide, voor het fictieve personage John Pork, staan in [`templates/`](templates/) als je een eigen stijl wilt maken.
+Skill en plugin die een CV en motivatiebrief op maat schrijft voor één specifieke vacature of bedrijf, en ze controleert zoals een applicant tracking system (ATS) dat doet, voordat je iets verstuurt. CV en brief hebben één vaste stijl. Bewerkbare DOCX- en PDF-sjablonen van beide, voor het fictieve personage John Pork, staan in [`templates/`](../templates/) als je een eigen stijl wilt maken.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Aan de slag"> Aan de slag
 
@@ -126,8 +126,8 @@ Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pa
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.png">
-    <img src="assets/how-it-works-light.png" alt="swac-stroom: vacature, analyse, match, jij keurt goed, renderen, controleren, één map" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/how-it-works.png">
+    <img src="../assets/how-it-works-light.png" alt="swac-stroom: vacature, analyse, match, jij keurt goed, renderen, controleren, één map" width="100%">
   </picture>
 </p>
 
@@ -141,4 +141,4 @@ Open een issue of een pull request. Houd voorbeeldgegevens fictief: het demoprof
 
 ## Licentie
 
-Yo, deze repo valt onder de [MIT-licentie](LICENSE), veel plezier, gang.
+Yo, deze repo valt onder de [MIT-licentie](../LICENSE), veel plezier, gang.
