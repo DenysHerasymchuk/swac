@@ -4,11 +4,17 @@
   "private": true,
   "description": "Tailored CVs and cover letters with ATS check and design review",
   "type": "module",
+  "bin": {
+    "swac": "dist/swac.mjs"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/DenysHerasymchuk/swac.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenysHerasymchuk/swac.git"
+  },
   "homepage": "https://github.com/DenysHerasymchuk/swac",
   "scripts": {
     "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/swac.mjs --banner:js=\"#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",

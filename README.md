@@ -73,10 +73,12 @@ current directory, like `./swac-cloud-junior-cloud-engineer/`. To save
 somewhere else, run:
 
 ```sh
-node dist/swac.mjs init           # global: ~/.swac/config.yaml
-node dist/swac.mjs init --local   # this folder only: ./swac.yaml
-node dist/swac.mjs config         # show what swac will use here
+swac init           # global: ~/.swac/config.yaml
+swac init --local   # this folder only: ./swac.yaml
+swac config         # show what swac will use here
 ```
+
+These use the `swac` command, see [CLI only](#-cli-only) below.
 
 The config sets the output folder and its layout, file names, the
 formats to keep, the profile location and defaults. A `./swac.yaml`
@@ -84,9 +86,24 @@ overrides the global one. See `templates/config.example.yaml`.
 
 ### 💻 CLI only
 
+Clone the repo and link the command once (the bundle is already in `dist/`):
+
 ```sh
-node dist/swac.mjs --help
+git clone https://github.com/DenysHerasymchuk/swac
+cd swac && npm link
 ```
+
+Then, from any folder:
+
+```sh
+swac import my-cv.pdf --out profile.yaml
+swac render cv --company Acme --role Dev
+swac render letter --letter letter.json --company Acme --role Dev
+swac check Acme-Dev/John-Pork-CV.pdf --posting posting.md
+swac --help
+```
+
+`npm unlink -g swac` removes the command again.
 
 ## <img src="https://api.iconify.design/octicon/terminal-24.svg?color=%232F81F7" width="22" height="22" alt="Commands"> Commands
 

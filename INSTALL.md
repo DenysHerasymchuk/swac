@@ -36,7 +36,7 @@ node -v && soffice --version && pdftotext -v
 | Claude Code | `/plugin marketplace add DenysHerasymchuk/swac` then `/plugin install swac@swac` | `/plugin uninstall swac@swac` then `/plugin marketplace remove swac` |
 | Codex | `codex plugin marketplace add DenysHerasymchuk/swac` then `codex plugin add swac@swac` | `codex plugin remove swac@swac` then `codex plugin marketplace remove swac` |
 | Any agent that reads skills (`npx skills`) | `npx skills add DenysHerasymchuk/swac` | `npx skills remove swac` |
-| CLI only | Clone the repo, run `node dist/swac.mjs --help` | Delete the clone |
+| CLI only | Clone the repo, run `npm link`, then `swac --help` | `npm unlink -g swac`, delete the clone |
 
 Codex without plugins: copy `skills/` into `~/.codex/skills/` and point your `AGENTS.md` at `skills/swac/SKILL.md` (see `AGENTS.md` in this repo).
 
