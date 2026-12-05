@@ -17108,7 +17108,7 @@ var require_lib3 = __commonJS({
 
 // src/cli.ts
 var import_yaml4 = __toESM(require_dist(), 1);
-import { existsSync as existsSync3, mkdirSync, writeFileSync as writeFileSync2, readFileSync as readFileSync7 } from "node:fs";
+import { existsSync as existsSync3, mkdirSync as mkdirSync2, writeFileSync as writeFileSync2, readFileSync as readFileSync7 } from "node:fs";
 import { execFileSync as execFileSync5 } from "node:child_process";
 import { dirname, join as join3, resolve as resolve2 } from "node:path";
 import { rmSync } from "node:fs";
@@ -31241,7 +31241,7 @@ function formatLayout(title2, rs) {
 
 // src/review/prep.ts
 import { execFileSync as execFileSync3 } from "node:child_process";
-import { existsSync as existsSync2, readdirSync, writeFileSync } from "node:fs";
+import { existsSync as existsSync2, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join as join2 } from "node:path";
 async function reviewPrep(folder, pagesMax = 1) {
   const files = readdirSync(folder);
@@ -31251,13 +31251,15 @@ async function reviewPrep(folder, pagesMax = 1) {
   if (cv) found.push({ kind: "cv", name: "cv", pdf: join2(folder, cv) });
   if (letter) found.push({ kind: "letter", name: "letter", pdf: join2(folder, letter) });
   if (!found.length) throw new Error(`no CV or cover letter PDF in ${folder}`);
+  const out = join2(folder, "review");
+  mkdirSync(out, { recursive: true });
   const report = [];
   const all = [];
   for (const f of found) {
     const docx2 = f.pdf.replace(/\.pdf$/, ".docx");
     f.docx = existsSync2(docx2) ? docx2 : void 0;
-    execFileSync3("pdftoppm", ["-r", "110", "-png", f.pdf, join2(folder, f.name)]);
-    writeFileSync(join2(folder, `${f.name}.txt`), execFileSync3("pdftotext", ["-layout", f.pdf, "-"], { encoding: "utf8" }));
+    execFileSync3("pdftoppm", ["-r", "110", "-png", f.pdf, join2(out, f.name)]);
+    writeFileSync(join2(out, `${f.name}.txt`), execFileSync3("pdftotext", ["-layout", f.pdf, "-"], { encoding: "utf8" }));
     const rs = await layoutCheck({ pdf: f.pdf, docx: f.docx, kind: f.kind, pagesMax });
     all.push(...rs);
     report.push(formatLayout(f.name, rs));
@@ -31267,7 +31269,7 @@ async function reviewPrep(folder, pagesMax = 1) {
     all.push(...rs);
     report.push(formatLayout("header (CV vs letter)", rs));
   }
-  writeFileSync(join2(folder, "layout.md"), "# Layout check\n\n```\n" + report.join("\n\n") + "\n```\n");
+  writeFileSync(join2(out, "layout.md"), "# Layout check\n\n```\n" + report.join("\n\n") + "\n```\n");
   console.log(report.join("\n\n"));
   return all;
 }
@@ -31594,7 +31596,7 @@ async function init(rest) {
   const layout = await ask("Subfolder per application", "{company}-{role}", "--layout");
   const profile = await ask("Path to your profile (empty = auto)", "", "--profile");
   const cfg = { ...profile ? { profile } : {}, output: { dir, layout }, names: { cv: "{Name}-CV", letter: "{Name}-Cover-Letter-{Company}" }, formats: ["pdf", "docx"], defaults: { checkpoint: true } };
-  mkdirSync(dirname(target), { recursive: true });
+  mkdirSync2(dirname(target), { recursive: true });
   writeFileSync2(target, (0, import_yaml4.stringify)(cfg));
   const { config } = loadConfig();
   const profilePath = resolveProfile(config);
@@ -31609,7 +31611,7 @@ async function main(argv) {
     if (!out) console.log(yaml);
     else {
       if (existsSync3(out)) throw new Error(`${out} already exists; choose another --out so no profile is overwritten`);
-      mkdirSync(dirname(resolve2(out)), { recursive: true });
+      mkdirSync2(dirname(resolve2(out)), { recursive: true });
       writeFileSync2(out, yaml);
       console.log(`wrote draft profile ${out} (${todos} TODO notes to resolve)`);
     }
@@ -31636,7 +31638,7 @@ async function main(argv) {
     const doc = selection ? JSON.parse(readFileSync7(selection, "utf8")) : cvFromProfile(loaded);
     const company = arg(rest, "--company") ?? "";
     const dir = targetDir(rest, config, doc.name);
-    mkdirSync(dir, { recursive: true });
+    mkdirSync2(dir, { recursive: true });
     const base = arg(rest, "--name") ?? fileBase(config, "cv", { name: doc.name, company });
     const docx2 = join3(dir, `${base}.docx`);
     writeFileSync2(docx2, await renderCv(doc));
@@ -31649,13 +31651,14 @@ async function main(argv) {
     const file = arg(rest, "--letter");
     if (!file) throw new Error("render letter needs --letter <json>");
     const doc = JSON.parse(readFileSync7(file, "utf8"));
-    doc.logoPath = arg(rest, "--logo") ?? doc.logoPath;
     doc.signaturePath = arg(rest, "--signature") ?? doc.signaturePath;
     const words2 = wordCount(doc);
     if (words2 < 300 || words2 > 400) console.warn(`warning: letter body is ${words2} words (target 300 to 400)`);
     const company = arg(rest, "--company") ?? "";
     const dir = targetDir(rest, config, doc.name);
-    mkdirSync(dir, { recursive: true });
+    const auto = join3(dir, "notes", "logo.png");
+    doc.logoPath = arg(rest, "--logo") ?? doc.logoPath ?? (existsSync3(auto) ? auto : void 0);
+    mkdirSync2(dir, { recursive: true });
     const base = arg(rest, "--name") ?? fileBase(config, "letter", { name: doc.name, company });
     const docx2 = join3(dir, `${base}.docx`);
     writeFileSync2(docx2, await renderLetter(doc));

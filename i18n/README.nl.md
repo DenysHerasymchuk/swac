@@ -34,7 +34,6 @@ Je hebt nodig:
 ### 📦 Installeer de vereisten
 
 ```sh
-
 # Ubuntu
 sudo apt install nodejs npm libreoffice-writer \
   poppler-utils fonts-liberation2
@@ -103,7 +102,7 @@ Daarna, vanuit elke map:
 swac import my-cv.pdf --out profile.yaml
 swac render cv --company Acme --role Dev
 swac render letter --letter my-letter.json --company Acme --role Dev
-swac check acme-dev/John-Pork-CV.pdf --posting posting.md
+swac check acme-dev/John-Pork-CV.pdf --posting acme-dev/notes/posting.md
 swac --help
 ```
 
@@ -134,6 +133,7 @@ Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pa
 - **Profiel**: je eigen YAML-bestand (`./profile.yaml` of `~/.swac/profile.yaml`), buiten de plugin, zodat updates je gegevens nooit overschrijven. Schema in `skills/swac/references/profile-schema.md`.
 - **Sjabloon**: één kolom, echte tekst, standaardkoppen, niets in kop- of voetteksten of tekstvakken. Details in `skills/swac/references/design-spec.md`.
 - **Niveaus**: de volgorde van de secties past zich aan je niveau aan (aan het begin van je loopbaan eerst opleiding, later eerst ervaring, bij senioren alleen de laatste 10 tot 12 jaar in detail).
+- **Uitvoer**: één map per sollicitatie. Het CV en de brief (PDF en DOCX) staan bovenaan, werkbestanden in `notes/` en de reviewresultaten in `review/`.
 
 ## Bijdragen
 

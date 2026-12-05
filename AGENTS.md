@@ -14,5 +14,6 @@ Rules for any agent working in this repository:
 - Each project and certificate without a proof link: ask the user for one (repo, verify URL, demo).
 - The ATS score is an estimate. Never add keywords to raise it.
 - Blockers from the reviewer are fixed before delivery. If a blocker remains after 2 rounds, say so in the delivery message.
+- The letter mentions the company in one short sentence at most: what they make, tied to the user. No statistics, no customer lists, never describe their own product back to them.
 - Every piece of prose goes through the humanize pass last, after the swac rules (`references/humanize.md`). swac rules win on any conflict; facts never change in that pass.
 <!-- rules:end -->

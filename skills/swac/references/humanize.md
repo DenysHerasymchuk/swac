@@ -4,7 +4,7 @@ Last step of every piece of prose swac writes (summary, bullets, cover letter, m
 
 ## Order
 1. Write with swac's own rules first: `rubric.md` for the CV, `cover-letter.md` for the letter, the user's voice from their profile, and the length and structure limits.
-2. Then run this pass. If a humanizer skill is installed, use it on the text. If not, apply the list below.
+2. Then run this pass. This is a gate: nothing is rendered until it is done. If the host has a humanizer skill (for example `humanizer:humanizer`), run it on the text with facts frozen. If not, apply the list and the voice rules below yourself.
 3. Where this pass and a swac rule disagree, the swac rule wins (word count, one page, keyword spelled as in the posting, the opening formula, greeting and sign-off).
 4. Facts are frozen. The pass may change wording and rhythm only. It must not add or drop a name, number, date, claim or link. Diff the numbers before and after.
 
@@ -22,6 +22,13 @@ Last step of every piece of prose swac writes (summary, bullets, cover letter, m
 - Same sentence opening three times in a row, and every bullet starting with the same verb.
 - Chatbot leftovers: "I hope this helps", "Please find attached", offers, praise.
 - Bold or title case used as decoration. Curly quotes where the document uses straight ones.
+
+## Voice (letters and summaries)
+- Write the way the person would say it to a hiring manager they respect: first person, plain words, concrete nouns.
+- Mix sentence lengths. A short sentence after a long one is fine; ten medium sentences in a row read like a template.
+- Say each fact once, with the detail only this person has (the number, the tool, the place). Do not restate CV bullets line by line; use one or two as proof and say what came of them.
+- No stiff structures: "I am writing to", "I would like to express", "my passion for", sentences that start with the company name plus a praise verb.
+- One honest line about a gap or a wish to learn is better than a hedge on every claim.
 
 ## Keep
 Specific odd details, first-person choices the writer can explain, honest statements about gaps ("I have not used X yet"), one plain sentence of motivation. Letter boilerplate that is a convention (salutation, "Yours sincerely,") stays.

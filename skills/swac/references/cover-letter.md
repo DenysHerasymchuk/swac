@@ -22,7 +22,7 @@ Sources: National Careers Service, "How to write a cover letter" (https://nation
 |---|---|---|---|
 | Opening | 1 | Say who, what role, and one proof | Role + company, one proof from the CV, one word from the ad |
 | Proof | 2 (3) | Tie three or four skills from the ad to one real example each | Ad must-haves in the ad's words, numbers, STAR-shaped examples |
-| Fit | 3 or 4 | Why this company | One specific fact you found (product, project, value, news), and what you want to learn or contribute |
+| Fit | 3 or 4 | Why this company | At most one short sentence about the company (what the product is, no numbers, no customer lists), tied to something you did or want to learn | Skip the company sentence when the user gave no research and the posting names no product |
 | Close | last | Ask for the next step | Availability or notice period, language level if the ad asks, "CV attached", thanks |
 
 Short letters (3 paragraphs) merge Proof and Fit; long ones (5) split Proof into two.
@@ -44,8 +44,8 @@ Build the first sentence from three parts: (1) role + company, (2) one proof fro
 - Language line: state the level on the CEFR scale, not an adjective: "I speak English at C1 and have working Dutch." Mother tongue: just say it.
 
 ## 6. Fit paragraph: research once, use three times
-- Research the company once (website, careers page, news, a product page). Then reuse the facts in three places: this paragraph ("why us"), the questions you would ask in an interview, and the choice of which example to tell. [fact: NCS interview tips "research the company"; "three times" is a team convention]
-- Write one concrete fact, not praise: "I read about your laptop-reuse scheme for local schools" beats "I admire your innovative culture".
+- Research the company once (website, careers page, news, a product page). Use it for the interview questions and for choosing which example to tell. In the letter it shrinks to one short sentence at most. [fact: NCS interview tips "research the company"]
+- The company sentence names what they make, in your words, and links it to you: "Your AI moderator is the kind of product I want to learn to build." Never describe their product back to them, never quote their site, never use funding, customer counts or other statistics: they know their own numbers, and it reads like you stalked them.
 - Connect the fact to something you did or want to learn; one sentence each.
 - If no posting exists, this paragraph carries most of the weight.
 
@@ -89,6 +89,10 @@ Rule of thumb (British convention, source: NCS): sincerely with a name, faithful
 - Age, date of birth, marital status, nationality, street address.
 - Salary demands (unless the ad asks), complaints about a past employer, apologies for missing experience.
 
+## 12a. Company logo
+- Preferred: the recipient's logo at the top left, in the line of the date. Take it from the company's own site (header logo, apple-touch-icon or favicon), save it as a PNG at `notes/logo.png`; `swac render letter` uses that file automatically, or pass `--logo <png>`.
+- No usable logo: ask the user once, then render without it. Never draw or guess a logo.
+
 ## 13. Signature
 - Typed name in bold under the closing is enough. A scanned signature is optional: transparent PNG, placed under the name (see `design-spec.md`). If none is supplied, reserve no space.
 
@@ -98,7 +102,7 @@ Rule of thumb (British convention, source: NCS): sincerely with a name, faithful
 3. Greeting and closing match (sincerely/faithfully/kind regards rule).
 4. Opening names role + company, one real proof, one word from the ad.
 5. 3 or 4 ad must-haves each answered with one example, at least half with a number.
-6. One specific company fact in the fit paragraph (not praise).
+6. At most one short sentence about the company: what they make, tied to you. No statistics, no recap of their product, no praise.
 7. Language level in CEFR form if relevant; availability or notice stated.
 8. Close asks for the next step and says the CV is attached.
 9. No banned phrases (section 12); no filler words.

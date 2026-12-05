@@ -34,7 +34,6 @@
 ### 📦 Встановіть залежності
 
 ```sh
-
 # Ubuntu
 sudo apt install nodejs npm libreoffice-writer \
   poppler-utils fonts-liberation2
@@ -102,7 +101,7 @@ cd swac && npm link
 swac import my-cv.pdf --out profile.yaml
 swac render cv --company Acme --role Dev
 swac render letter --letter my-letter.json --company Acme --role Dev
-swac check acme-dev/John-Pork-CV.pdf --posting posting.md
+swac check acme-dev/John-Pork-CV.pdf --posting acme-dev/notes/posting.md
 swac --help
 ```
 
@@ -133,6 +132,7 @@ swac --help
 - **Профіль**: ваш власний YAML-файл (`./profile.yaml` або `~/.swac/profile.yaml`) поза плагіном, тож оновлення ніколи не перезаписують ваші дані. Схема в `skills/swac/references/profile-schema.md`.
 - **Шаблон**: одна колонка, справжній текст, стандартні заголовки, нічого у колонтитулах чи текстових полях. Деталі в `skills/swac/references/design-spec.md`.
 - **Рівні**: порядок розділів залежить від вашого рівня (на початку кар'єри освіта першою, пізніше досвід першим, для сеньйорів докладно лише останні 10–12 років).
+- **Результат**: одна тека на заявку. Резюме й лист (PDF і DOCX) лежать угорі, робочі файли в `notes/`, результати перевірки в `review/`.
 
 ## Внесок
 

@@ -128,12 +128,14 @@ async function main(argv: string[]): Promise<void> {
     const file = arg(rest, '--letter');
     if (!file) throw new Error('render letter needs --letter <json>');
     const doc: LetterDoc = JSON.parse(readFileSync(file, 'utf8'));
-    doc.logoPath = arg(rest, '--logo') ?? doc.logoPath;
     doc.signaturePath = arg(rest, '--signature') ?? doc.signaturePath;
     const words = wordCount(doc);
     if (words < 300 || words > 400) console.warn(`warning: letter body is ${words} words (target 300 to 400)`);
     const company = arg(rest, '--company') ?? '';
     const dir = targetDir(rest, config, doc.name);
+    // company logo, top left: --logo, else the letter's own path, else notes/logo.png in the application folder
+    const auto = join(dir, 'notes', 'logo.png');
+    doc.logoPath = arg(rest, '--logo') ?? doc.logoPath ?? (existsSync(auto) ? auto : undefined);
     mkdirSync(dir, { recursive: true });
     const base = arg(rest, '--name') ?? fileBase(config, 'letter', { name: doc.name, company });
     const docx = join(dir, `${base}.docx`);

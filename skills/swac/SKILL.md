@@ -8,7 +8,7 @@ description: Use when the user wants to apply for a job and needs a tailored CV 
 ## Overview
 Builds a tailored CV and cover letter for one job from the user's profile, renders DOCX and PDF in one design, scores ATS readability, and has a reviewer check the pages. **Facts come only from the profile. You choose order, emphasis and wording; you never add a claim.**
 
-Paths: `swac config` shows the profile path and the settings in force; `swac path --company <c> --role <r>` prints the folder of one application. With no config the profile is `./profile.yaml` (else `~/.swac/profile.yaml`) and everything is saved in `./<company>-<role>/` in the current folder. A config (`~/.swac/config.yaml`, or `./swac.yaml` in a folder) changes folder, file names, formats and defaults; `swac init` writes one. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). All reference files are in `references/`; open one only when its step needs it.
+Paths: `swac config` shows the profile path and the settings in force; `swac path --company <c> --role <r>` prints the folder of one application. With no config the profile is `./profile.yaml` (else `~/.swac/profile.yaml`) and everything is saved in `./<company>-<role>/` in the current folder. A config (`~/.swac/config.yaml`, or `./swac.yaml` in a folder) changes folder, file names, formats and defaults; `swac init` writes one. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). One application = one folder: the CV and letter (PDF and DOCX) at the top, working files in `notes/` (posting, match, selection, letter text), review output in `review/`. All reference files are in `references/`; open one only when its step needs it.
 
 ## When to use
 - "Tailor my CV for this posting", "write a cover letter for X", "apply to company Y with no posting", "is my CV ATS-safe", "review my CV and letter".
@@ -18,13 +18,13 @@ Paths: `swac config` shows the profile path and the settings in force; `swac pat
 | Step | Do | Read |
 |---|---|---|
 | 1 Onboard (once) | No profile: import an existing CV with `swac import <file>` or interview the user. Confirm level (early, mid, senior). | `profile-schema.md` |
-| 2 Analyze | Posting by paste, URL (ask for paste if blocked) or company name only (search the web for what they build, values, news). Write `posting.md` in the application folder: title, must-haves, nice-to-haves, keywords as spelled, how the team works, language, company facts. Output language = posting language. End the file with these lines (comma lists, `!` after a core skill): `must:`, `nice:`, `titles:`, `education:`, `certs:`, `technical: yes/no`. `swac check` reads them; see `templates/postings/cloud-engineer.md`. | |
-| 3 Match | Map every requirement to proof in the profile. List gaps with what to say; write `match.md`. | `rubric.md` |
-| 4 Checkpoint | Show order, summary, kept and cut lines with reasons, skills groups, letter hook. Wait for OK. Skip only when the user says "just do it". | `conflicts.md` |
-| 5 Render CV | Write `selection.json`, humanize the summary and bullets, run `swac render cv --company <c> --role <r>`. | `rubric.md`, `design-spec.md`, `humanize.md` |
-| 6 Render letter | Write the text, humanize it, run `swac render letter --letter letter.json --company <c> --role <r>`. No posting: speculative application. | `cover-letter.md`, `design-spec.md`, `humanize.md` |
-| 7 Check | `swac check <cv.pdf> --posting posting.md`. Fix knockouts and major issues. | `ats-rules.md` |
-| 8 Review | `swac review-prep <folder>`, launch agent `swac-reviewer` on the folder, fix blockers, re-render, re-review (max 2 rounds). No subagent tool: run the checklist in `agents/swac-reviewer.md` yourself on the page images. Save `review.md`. | |
+| 2 Analyze | Posting by paste, URL (ask for paste if blocked) or company name only (search the web for what they build, values, news). Write `notes/posting.md` in the application folder: title, must-haves, nice-to-haves, keywords as spelled, how the team works, language, company facts. Output language = posting language. End the file with these lines (comma lists, `!` after a core skill): `must:`, `nice:`, `titles:`, `education:`, `certs:`, `technical: yes/no`. `swac check` reads them; see `templates/postings/cloud-engineer.md`. | |
+| 3 Match | Map every requirement to proof in the profile. List gaps with what to say; write `notes/match.md`. | `rubric.md` |
+| 4 Checkpoint | Show order, summary, kept and cut lines with reasons, skills groups, letter hook with its exact company sentence (the user can cut it). Wait for OK. Skip only when the user says "just do it". | `conflicts.md` |
+| 5 Render CV | Write `notes/selection.json`, run the humanize pass on the summary and bullets (finish it before rendering), then `swac render cv --selection notes/selection.json --company <c> --role <r>`. | `rubric.md`, `design-spec.md`, `humanize.md` |
+| 6 Render letter | Write the text, run the humanize pass (finish it before rendering), add the company logo when you can (find the site's header logo, apple-touch-icon or favicon link, save it as PNG to `notes/logo.png`; no logo found: ask the user for one, or skip), then `swac render letter --letter notes/letter.json --company <c> --role <r>`; the render picks up `notes/logo.png` by itself and puts it top left. No posting: speculative application. | `cover-letter.md`, `design-spec.md`, `humanize.md` |
+| 7 Check | `swac check <cv.pdf> --posting notes/posting.md`. Fix knockouts and major issues. | `ats-rules.md` |
+| 8 Review | `swac review-prep <folder>`, launch agent `swac-reviewer` on the folder, fix blockers, re-render, re-review (max 2 rounds). No subagent tool: run the checklist in `agents/swac-reviewer.md` yourself on the page images. Save `review/review.md`. | |
 | 9 Deliver | Give the folder path, ATS estimate, review result and the three biggest cuts or changes. | |
 
 ## Hard rules
@@ -34,6 +34,7 @@ Paths: `swac config` shows the profile path and the settings in force; `swac pat
 - Each project and certificate without a proof link: ask the user for one (repo, verify URL, demo).
 - The ATS score is an estimate. Never add keywords to raise it.
 - Blockers from the reviewer are fixed before delivery. If a blocker remains after 2 rounds, say so in the delivery message.
+- The letter mentions the company in one short sentence at most: what they make, tied to the user. No statistics, no customer lists, never describe their own product back to them.
 - Every piece of prose goes through the humanize pass last, after the swac rules (`references/humanize.md`). swac rules win on any conflict; facts never change in that pass.
 <!-- rules:end -->
 

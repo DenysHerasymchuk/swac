@@ -5,4 +5,4 @@ description: Use when the user pastes a job posting, shares a job link, or names
 
 # swac-analyze
 
-Follow the **Analyze** and **Match** step of the swac skill (`skills/swac/SKILL.md`). Write `posting.md` and `match.md` in the application folder.
+Follow the **Analyze** and **Match** step of the swac skill (`skills/swac/SKILL.md`). Write `notes/posting.md` and `notes/match.md` in the application folder.

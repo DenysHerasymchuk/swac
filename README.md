@@ -34,7 +34,6 @@ You need:
 ### 📦 Install the requirements
 
 ```sh
-
 # Ubuntu
 sudo apt install nodejs npm libreoffice-writer \
   poppler-utils fonts-liberation2
@@ -102,7 +101,7 @@ Then, from any folder:
 swac import my-cv.pdf --out profile.yaml
 swac render cv --company Acme --role Dev
 swac render letter --letter my-letter.json --company Acme --role Dev
-swac check acme-dev/John-Pork-CV.pdf --posting posting.md
+swac check acme-dev/John-Pork-CV.pdf --posting acme-dev/notes/posting.md
 swac --help
 ```
 
@@ -133,6 +132,7 @@ Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change
 - **Profile**: your own YAML file (`./profile.yaml`, or `~/.swac/profile.yaml`), outside the plugin, so updates never overwrite your data. Schema in `skills/swac/references/profile-schema.md`.
 - **Template**: one column, real text, standard headings, nothing in headers, footers or text boxes. Details in `skills/swac/references/design-spec.md`.
 - **Levels**: section order adapts to your level (education first early in a career, experience first later, only the last 10 to 12 years in detail for seniors).
+- **Output**: one folder per application. The CV and the letter (PDF and DOCX) sit at the top, working files go in `notes/` and the review output in `review/`.
 
 ## Contributing
 
