@@ -141,3 +141,7 @@ swac --help
 ## Ліцензія
 
 Йоу, цей репозиторій під [ліцензією MIT](../LICENSE), розважайтеся, банда.
+
+<p align="center">
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3lmOXRkZzV3NXIyaWV1d2I0czFoODEwd3VhNWszMmVhZ294cXJmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/DH1Au7j1gCGxGOkvUm/giphy.gif" alt="cat" width="280">
+</p>

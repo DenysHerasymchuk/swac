@@ -141,3 +141,7 @@ Open an issue or a pull request. Keep example data fictional: the demo profile i
 ## License
 
 Yo, this repo is under the [MIT license](LICENSE), have fun gang.
+
+<p align="center">
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3lmOXRkZzV3NXIyaWV1d2I0czFoODEwd3VhNWszMmVhZ294cXJmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/DH1Au7j1gCGxGOkvUm/giphy.gif" alt="cat" width="280">
+</p>

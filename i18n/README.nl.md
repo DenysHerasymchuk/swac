@@ -142,3 +142,7 @@ Open een issue of een pull request. Houd voorbeeldgegevens fictief: het demoprof
 ## Licentie
 
 Yo, deze repo valt onder de [MIT-licentie](../LICENSE), veel plezier, gang.
+
+<p align="center">
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3lmOXRkZzV3NXIyaWV1d2I0czFoODEwd3VhNWszMmVhZ294cXJmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/DH1Au7j1gCGxGOkvUm/giphy.gif" alt="cat" width="280">
+</p>
