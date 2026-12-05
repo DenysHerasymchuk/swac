@@ -20,9 +20,9 @@
   <a href="README.md">English</a> &nbsp;·&nbsp; <a href="i18n/README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="i18n/README.nl.md">Nederlands</a>
 </p>
 
-swac writes a CV and a cover letter for one job. Give it a posting, a link or just a company name. It reads the job, picks what in your profile matters most for it, and stops so you can approve the plan before anything is written.
+SWAC writes a CV and a cover letter for one job. Give it a posting, a link or just a company name. It reads the job, picks what in your profile matters most for it, and stops so you can approve the plan before anything is written.
 
-Then it builds both documents as DOCX and PDF in one fixed layout, scores them the way an applicant tracking system would, and has a reviewer check the layout. It only uses facts from your own profile, so nothing gets invented. Editable templates for the fictional John Pork are in [`templates/`](templates/) if you want to make your own style.
+Then it builds both documents as DOCX and PDF in one fixed layout, scores them the way an applicant tracking system would, and has a reviewer check the layout. It only uses facts from your own profile, so nothing gets invented. Editable templates are in [`templates/`](templates/) in case you want to make your own style.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Getting started"> Getting started
 
@@ -145,6 +145,4 @@ Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.
 
 Yo, this repo is under the [MIT license](LICENSE), have fun gang.
 
-<p align="center">
-  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3lmOXRkZzV3NXIyaWV1d2I0czFoODEwd3VhNWszMmVhZ294cXJmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/DH1Au7j1gCGxGOkvUm/giphy.gif" alt="cat" width="280">
-</p>
+<img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3lmOXRkZzV3NXIyaWV1d2I0czFoODEwd3VhNWszMmVhZ294cXJmaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/DH1Au7j1gCGxGOkvUm/giphy.gif" alt="cat" width="280">
