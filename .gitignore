@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+.DS_Store
+# user data never belongs in the repo
+.swac/
+profile.yaml
+!templates/profile.example.yaml
+dist/*.zip

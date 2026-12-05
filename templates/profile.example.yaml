@@ -1,0 +1,104 @@
+# swac profile: fictional demo persona. Copy to ~/.swac/profile.yaml and replace with your own facts.
+identity:
+  name: John Pork
+  headline: Software Developer | Applied Computer Science student | React, TypeScript, Node.js
+  location: Springfield, Examplestan
+  phone: "+00 000 000 000"
+  email: john.pork@example.com
+  links:
+    - linkedin.com/in/johnpork
+    - github.com/johnpork
+
+preferences:
+  level: early # early | mid | senior
+  locale: en
+  page: A4
+  pages_max: 1
+
+summary:
+  seeds:
+    - Applied Computer Science student who builds full-stack web apps with React, TypeScript and PostgreSQL.
+    - Volunteer IT lead for a student club of 120 members.
+    - Looking for a software developer internship or junior role.
+
+experience:
+  - kind: volunteer # job | internship | student-job | volunteer
+    title: IT Lead & Web Developer (volunteer)
+    org: Example Student Club
+    location: Springfield, Examplestan
+    start: 2026-01
+    end: present
+    bullets:
+      - what: Ran the club's website, member accounts and internal tools
+        how: used by all 5 board members, with hand-over guides for the next board
+        impact: no downtime during 2 event seasons
+        proof: trust
+      - what: Automated event sign-ups and member exports
+        how: with a small Node.js script
+        impact: saved about 4 hours per event; 30 new members joined through the website
+        proof: time
+
+projects:
+  - name: Demo Shop
+    tagline: small web shop with admin dashboard
+    role: Main developer, team of 3
+    start: 2025-09
+    end: 2025-12
+    stack: [React, TypeScript, Node.js, PostgreSQL, Docker]
+    link: github.com/johnpork/demo-shop
+    bullets:
+      - what: Built the product catalogue and admin dashboard
+        how: with a REST API of 12 endpoints and PostgreSQL
+        impact: demoed to a jury of 3 developers, graded 16/20
+        proof: others
+  - name: Trail Notes
+    tagline: note-taking app for hikers
+    role: Solo developer
+    start: 2026-02
+    end: 2026-03
+    stack: [React, Vite, Framer Motion]
+    link: github.com/johnpork/trail-notes
+    bullets:
+      - what: Developed an offline-first React app
+        how: with file-based routing and a dark/light theme that remembers the choice
+        impact: 150 installs in the first month
+        proof: scale
+
+education:
+  - qualification: Bachelor in Applied Computer Science
+    school: Example University of Applied Sciences
+    city: Springfield
+    country: Examplestan
+    start: 2024-09
+    end: 2027-06
+    expected: true
+    courses: [Java OOP and design patterns, REST API design and testing, Relational databases and SQL, Linux and shell scripting, Docker, CI/CD with GitHub Actions]
+    note: Worked in Scrum teams, using Jira for sprint planning and code review.
+
+certifications:
+  - name: React Basics
+    issuer: Example Online Academy
+    date: 2026-08
+    level: used_in_project # completion | graded | proctored | used_in_project
+    used_in: Trail Notes
+    verify_url: example.com/verify/react-basics-0001
+
+skills:
+  - group: Languages
+    items: [JavaScript, TypeScript, Python, SQL, Java, HTML/CSS, Bash]
+  - group: Frameworks and libraries
+    items: [React, React Router, Node.js, Express, Framer Motion]
+  - group: Databases and tools
+    items: [PostgreSQL, Docker, Git, GitHub Actions (CI/CD), Linux, Jira, Vite]
+  - group: Practices
+    items: [REST APIs, OOP and design patterns, API testing, Agile/Scrum, code review]
+
+languages:
+  - name: Examplish
+    level: native
+  - name: English
+    level: B2
+    label: upper-intermediate
+    proof: Cambridge B2 First, 2025
+  - name: Dutch
+    level: working knowledge

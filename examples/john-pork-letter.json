@@ -1,0 +1,30 @@
+{
+  "name": "John Pork",
+  "headline": "Software Developer | Applied Computer Science student | React, TypeScript, Node.js",
+  "contact": [
+    "Springfield, Examplestan",
+    "+00 000 000 000",
+    "john.pork@example.com",
+    "linkedin.com/in/johnpork",
+    "github.com/johnpork"
+  ],
+  "title": "John Pork - Cover Letter",
+  "language": "en",
+  "date": "4 December 2026",
+  "recipient": [
+    "SWAC Cloud",
+    "Recruitment, Platform Engineering",
+    "Springfield, Examplestan"
+  ],
+  "subject": "Application: Junior Cloud Engineer at SWAC Cloud",
+  "greeting": "Dear Ms Peeters,",
+  "paragraphs": [
+    "I am applying for the Junior Cloud Engineer role at SWAC Cloud. As IT lead of a 120-member student club I kept the club's systems running through two event seasons without downtime, and I want to do the same for customers who rely on yours.",
+    "Your posting asks for someone who can explain technical decisions to people outside the team. That is the part of my club role I enjoy most. I wrote hand-over guides for the next board, so five non-developers could run the website, member accounts and internal tools without me. When I automated event sign-ups with a small Node.js script, it saved about four hours per event and the club welcomed 30 new members through the website.",
+    "On the technical side I work with Python, Git, Docker and Linux every week. In my Applied Computer Science programme I set up CI/CD pipelines with GitHub Actions, and in the Demo Shop team project I containerised a React and Node.js shop with a PostgreSQL database. The project is public on my GitHub, with the code and the pull requests open to read.",
+    "Working in Scrum teams taught me how to ask for review early. I use Jira for sprint planning, I write short pull request descriptions that say what changed and why, and I document decisions in the repository so the next person does not have to guess. I expect the same habits to help me settle into a small platform team quickly.",
+    "I have not yet worked with Kubernetes, AWS or Terraform, and I would rather say so plainly. I learn tools by building something with them: my next project is deploying Demo Shop with Terraform, and I would be glad to bring that habit to a team that works in small steps and reviews each other's work.",
+    "I would welcome a conversation about how I could contribute to your platform team. Thank you for reading."
+  ],
+  "closing": "Yours sincerely,"
+}

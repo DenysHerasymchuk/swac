@@ -1,0 +1,32 @@
+{
+  "name": "swac",
+  "version": "0.1.0",
+  "description": "Tailored CVs and cover letters for a specific job posting or company, with ATS check and design review",
+  "author": {
+    "name": "swac contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cv",
+    "resume",
+    "cover-letter",
+    "ats",
+    "job-search"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "swac",
+    "shortDescription": "Tailored CV and cover letter for one job, DOCX and PDF",
+    "longDescription": "Reads a job posting or company, matches it to your profile, renders a CV and cover letter in one design, and checks them like an ATS would.",
+    "developerName": "swac contributors",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Tailor my CV for this job posting",
+      "Write a cover letter for this company",
+      "Check my CV against this posting"
+    ],
+    "brandColor": "#2b3bff",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  }
+}

@@ -1,0 +1,49 @@
+---
+name: swac
+description: Use when the user wants to apply for a job and needs a tailored CV or cover letter, a speculative application to a company, a CV checked against a job posting or ATS, or a design review of a CV and letter. Also for /swac commands.
+---
+
+# swac
+
+## Overview
+Builds a tailored CV and cover letter for one job from the user's profile, renders DOCX and PDF in one design, scores ATS readability, and has a reviewer check the pages. **Facts come only from the profile. You choose order, emphasis and wording; you never add a claim.**
+
+Paths: profile `~/.swac/profile.yaml`; one folder per application `~/.swac/applications/<company>-<role>/`. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). All reference files are in `references/`; open one only when its step needs it.
+
+## When to use
+- "Tailor my CV for this posting", "write a cover letter for X", "apply to company Y with no posting", "is my CV ATS-safe", "review my CV and letter".
+- Not for interview prep, offers or follow-up emails (parked in `references/interview-roadmap.md`).
+
+## Steps
+| Step | Do | Read |
+|---|---|---|
+| 1 Onboard (once) | No profile: import an existing CV with `swac import <file>` or interview the user. Confirm level (early, mid, senior). | `profile-schema.md` |
+| 2 Analyze | Posting by paste, URL (ask for paste if blocked) or company name only (search the web for what they build, values, news). Write `posting.md`: title, must-haves, nice-to-haves, keywords as spelled, how the team works, language, company facts. Output language = posting language. End the file with these lines (comma lists, `!` after a core skill): `must:`, `nice:`, `titles:`, `education:`, `certs:`, `technical: yes/no`. `swac check` reads them; see `examples/posting.md`. | |
+| 3 Match | Map every requirement to proof in the profile. List gaps with what to say; write `match.md`. | `rubric.md` |
+| 4 Checkpoint | Show order, summary, kept and cut lines with reasons, skills groups, letter hook. Wait for OK. Skip only when the user says "just do it". | `conflicts.md` |
+| 5 Render CV | Write `selection.json`, humanize the summary and bullets, run `swac render cv`. | `rubric.md`, `design-spec.md`, `humanize.md` |
+| 6 Render letter | Write the text, humanize it, run `swac render letter`. No posting: speculative application. | `cover-letter.md`, `design-spec.md`, `humanize.md` |
+| 7 Check | `swac check <cv.pdf> --posting posting.md`. Fix knockouts and major issues. | `ats-rules.md` |
+| 8 Review | `swac review-prep <folder>`, launch agent `swac-reviewer` on the folder, fix blockers, re-render, re-review (max 2 rounds). No subagent tool: run the checklist in `agents/swac-reviewer.md` yourself on the page images. Save `review.md`. | |
+| 9 Deliver | Give the folder path, ATS estimate, review result and the three biggest cuts or changes. | |
+
+## Hard rules
+<!-- rules:start -->
+- A bullet, skill, number or date must exist in the profile. A posting keyword the profile does not support goes into `match.md` as a gap, never onto the page.
+- Mirror the posting's words only where they are true.
+- Each project and certificate without a proof link: ask the user for one (repo, verify URL, demo).
+- The ATS score is an estimate. Never add keywords to raise it.
+- Blockers from the reviewer are fixed before delivery. If a blocker remains after 2 rounds, say so in the delivery message.
+- Every piece of prose goes through the humanize pass last, after the swac rules (`references/humanize.md`). swac rules win on any conflict; facts never change in that pass.
+<!-- rules:end -->
+
+## Common mistakes
+| Excuse | Reality |
+|---|---|
+| "The posting asks for Kubernetes, one line won't hurt" | It is a claim the user must defend in an interview. Put it in gaps. |
+| "The user said just do it, so skip the review" | "Just do it" skips the checkpoint only. Check and review always run. |
+| "Letter needs to fill the page" | 300 to 400 words, one page. Cut, don't pad. |
+| "Reuse last application's selection" | Selection is per posting. Redo steps 2 to 4. |
+
+## Red flags
+You are about to write a number the profile lacks; the CV is longer than one page for an early or mid profile; the letter header differs from the CV header; you skipped step 8.

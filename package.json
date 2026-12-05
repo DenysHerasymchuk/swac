@@ -1,0 +1,29 @@
+{
+  "name": "swac",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailored CVs and cover letters with ATS check and design review",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/swac.mjs --banner:js=\"#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx src/**/*.test.ts tests/*.test.ts tests/*.test.js",
+    "check": "node scripts/check-versions.js && node scripts/check-rule-copies.js",
+    "zip": "node scripts/build-zip.js"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "jszip": "^3.10.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
