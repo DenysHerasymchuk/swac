@@ -126,19 +126,12 @@ Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change
 ## <img src="https://api.iconify.design/octicon/workflow-24.svg?color=%232F81F7" width="22" height="22" alt="How it works"> How it works
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.png">
-    <img src="assets/how-it-works-light.png" alt="swac flow in five steps: analyze, match, approve, render, check, then one folder per application" width="100%">
-  </picture>
+  <img src="assets/how-it-works.png" alt="swac flow in five steps: analyze, match, approve, render, check, then one folder per application" width="100%">
 </p>
 
-swac is a Node and TypeScript command line tool, bundled into one file (`dist/swac.mjs`). The skills tell Claude what to do at each step. The tool does the parts that have to be exact: DOCX through the `docx` library, PDF through LibreOffice in headless mode, and page images and text through poppler for the checks.
+Give swac a job posting, a link, or just a company name. It reads the job and checks it against the facts in your `profile.yaml`. Before it writes anything it shows you a plan: what it will lead with, what it will cut, and where your profile has gaps. You approve or change the plan, and then it writes the CV and the cover letter, makes a DOCX and a PDF of each, and checks them. The check gives an ATS-style score, tests the layout, and has a reviewer agent read the result. Everything for one application ends up in one folder.
 
-Your facts live in one YAML file (`./profile.yaml`, or `~/.swac/profile.yaml`) outside the plugin, so updates never touch your data. Schema in `skills/swac/references/profile-schema.md`.
-
-The template is one column of real text with standard headings and nothing in headers, footers or text boxes, so parsers read it cleanly. Details in `skills/swac/references/design-spec.md`. Section order follows your level: education first early in a career, experience first later, and for seniors only the last 10 to 12 years in detail.
-
-Each application gets its own folder. The CV and the letter (PDF and DOCX) sit at the top, working files go in `notes/` and the review output in `review/`.
+Under the hood swac is a Node and TypeScript command line tool, bundled into `dist/swac.mjs`. The skills tell Claude what to do at each step, and the tool handles the parts that must be exact: DOCX through the `docx` library, PDF through LibreOffice in headless mode, and page images and text through poppler. Your profile is a YAML file outside the plugin (`./profile.yaml` or `~/.swac/profile.yaml`), so updates never touch it. Schema in `skills/swac/references/profile-schema.md`, layout rules in `skills/swac/references/design-spec.md`.
 
 ## <img src="https://api.iconify.design/octicon/git-pull-request-24.svg?color=%232F81F7" width="22" height="22" alt="Contributing"> Contributing
 

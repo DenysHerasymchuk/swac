@@ -127,16 +127,12 @@ Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pa
 ## <img src="https://api.iconify.design/octicon/workflow-24.svg?color=%232F81F7" width="22" height="22" alt="Hoe het werkt"> Hoe het werkt
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/how-it-works.png">
-    <img src="../assets/how-it-works-light.png" alt="swac-stroom: vacature, analyse, match, jij keurt goed, renderen, controleren, één map" width="100%">
-  </picture>
+  <img src="../assets/how-it-works.png" alt="swac-stroom: vacature, analyse, match, jij keurt goed, renderen, controleren, één map" width="100%">
 </p>
 
-- **Profiel**: je eigen YAML-bestand (`./profile.yaml` of `~/.swac/profile.yaml`), buiten de plugin, zodat updates je gegevens nooit overschrijven. Schema in `skills/swac/references/profile-schema.md`.
-- **Sjabloon**: één kolom, echte tekst, standaardkoppen, niets in kop- of voetteksten of tekstvakken. Details in `skills/swac/references/design-spec.md`.
-- **Niveaus**: de volgorde van de secties past zich aan je niveau aan (aan het begin van je loopbaan eerst opleiding, later eerst ervaring, bij senioren alleen de laatste 10 tot 12 jaar in detail).
-- **Uitvoer**: één map per sollicitatie. Het CV en de brief (PDF en DOCX) staan bovenaan, werkbestanden in `notes/` en de reviewresultaten in `review/`.
+Geef swac een vacature, een link of alleen een bedrijfsnaam. Het leest de vacature en legt die naast de feiten in je `profile.yaml`. Voordat er iets geschreven wordt, laat het een plan zien: waarmee het opent, wat het schrapt en waar je profiel gaten heeft. Jij keurt het plan goed of past het aan. Daarna schrijft swac het CV en de brief, maakt van elk een DOCX en een PDF en controleert ze. De controle geeft een ATS-score, test de opmaak en laat een reviewer-agent het resultaat lezen. Alles voor één sollicitatie komt in één map.
+
+Onder de motorkap is swac een command-line-tool in Node en TypeScript, gebundeld in `dist/swac.mjs`. De skills vertellen Claude wat het bij elke stap moet doen, en de tool doet de delen die exact moeten zijn: DOCX via de `docx`-bibliotheek, PDF via LibreOffice in headless-modus, en paginabeelden en tekst via poppler. Je profiel is een YAML-bestand buiten de plugin (`./profile.yaml` of `~/.swac/profile.yaml`), dus updates raken het nooit. Schema in `skills/swac/references/profile-schema.md`, opmaakregels in `skills/swac/references/design-spec.md`.
 
 ## <img src="https://api.iconify.design/octicon/git-pull-request-24.svg?color=%232F81F7" width="22" height="22" alt="Bijdragen"> Bijdragen
 

@@ -1,6 +1,6 @@
 {
   "name": "swac",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Tailored CVs and cover letters with ATS check and design review",
   "type": "module",
