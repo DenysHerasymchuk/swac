@@ -118,6 +118,4 @@ Open an issue or a pull request. Keep example data fictional: the demo profile i
 
 ## License
 
-Yo, this repo is under the MIT license, have fun gang.
-
-In plain words: use it, copy it, change it, sell what you make with it, in personal or commercial projects, no need to ask. The only thing we ask is that you keep the copyright and license notice in copies of the code. It comes as is, with no warranty, so check your CV before you send it. Full text in [LICENSE](LICENSE).
+Yo, this repo is under the [MIT license](LICENSE), have fun gang.
