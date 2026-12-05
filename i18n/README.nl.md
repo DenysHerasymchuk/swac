@@ -135,11 +135,11 @@ Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pa
 - **Niveaus**: de volgorde van de secties past zich aan je niveau aan (aan het begin van je loopbaan eerst opleiding, later eerst ervaring, bij senioren alleen de laatste 10 tot 12 jaar in detail).
 - **Uitvoer**: één map per sollicitatie. Het CV en de brief (PDF en DOCX) staan bovenaan, werkbestanden in `notes/` en de reviewresultaten in `review/`.
 
-## Bijdragen
+## <img src="https://api.iconify.design/octicon/git-pull-request-24.svg?color=%232F81F7" width="22" height="22" alt="Bijdragen"> Bijdragen
 
-Open een issue of een pull request. Houd voorbeeldgegevens fictief: het demoprofiel is *John Pork*, en er hoort geen echte persoonlijke data in deze repository.
+Issues en pull requests zijn welkom. Begin met [CONTRIBUTING.md](../CONTRIBUTING.md): daar staan de setup, de controles voor een pull request en de regels (alleen fictieve voorbeelddata, en swac verzint nooit feiten).
 
-## Licentie
+## <img src="https://api.iconify.design/octicon/law-24.svg?color=%232F81F7" width="22" height="22" alt="Licentie"> Licentie
 
 Yo, deze repo valt onder de [MIT-licentie](../LICENSE), veel plezier, gang.
 

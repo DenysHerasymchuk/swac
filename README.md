@@ -134,11 +134,11 @@ Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change
 - **Levels**: section order adapts to your level (education first early in a career, experience first later, only the last 10 to 12 years in detail for seniors).
 - **Output**: one folder per application. The CV and the letter (PDF and DOCX) sit at the top, working files go in `notes/` and the review output in `review/`.
 
-## Contributing
+## <img src="https://api.iconify.design/octicon/git-pull-request-24.svg?color=%232F81F7" width="22" height="22" alt="Contributing"> Contributing
 
-Open an issue or a pull request. Keep example data fictional: the demo profile is *John Pork*, and no real personal data belongs in this repository.
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md): it covers setup, the checks to run before a pull request, and the rules (fictional example data only, and swac never invents facts).
 
-## License
+## <img src="https://api.iconify.design/octicon/law-24.svg?color=%232F81F7" width="22" height="22" alt="License"> License
 
 Yo, this repo is under the [MIT license](LICENSE), have fun gang.
 
