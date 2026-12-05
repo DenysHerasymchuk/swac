@@ -31,13 +31,14 @@ You need:
 ### 📦 Install the requirements
 
 ```sh
+
+# Ubuntu
+sudo apt install nodejs npm libreoffice-writer \
+  poppler-utils fonts-liberation2
+
 # Fedora
 sudo dnf install nodejs libreoffice-writer \
   poppler-utils liberation-serif-fonts
-
-# Debian / Ubuntu
-sudo apt install nodejs npm libreoffice-writer \
-  poppler-utils fonts-liberation2
 
 # macOS
 brew install node poppler
@@ -46,12 +47,6 @@ brew install --cask libreoffice font-liberation
 # Windows
 winget install OpenJS.NodeJS.LTS TheDocumentFoundation.LibreOffice
 choco install poppler
-```
-
-Check everything is in place:
-
-```sh
-node -v && soffice --version && pdftotext -v
 ```
 
 ### 🤖 Claude Code
