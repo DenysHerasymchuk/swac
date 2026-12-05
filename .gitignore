@@ -6,4 +6,3 @@ node_modules/
 .swac/
 profile.yaml
 !templates/profile.example.yaml
-dist/*.zip

@@ -13,7 +13,6 @@
   <br>
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/Codex-skill-000000?logo=openai&logoColor=white" alt="Codex skill">
-  <img src="https://img.shields.io/badge/Claude.ai-skill-D97757?logo=anthropic&logoColor=white" alt="Claude.ai skill">
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
 </p>
 
@@ -48,7 +47,7 @@ winget install OpenJS.NodeJS.LTS TheDocumentFoundation.LibreOffice
 choco install poppler
 ```
 
-On older Debian or Ubuntu, `node -v` can be below 20. Get a newer Node with [nvm](https://github.com/nvm-sh/nvm). Check everything is in place:
+Check everything is in place:
 
 ```sh
 node -v && soffice --version && pdftotext -v
@@ -57,7 +56,7 @@ node -v && soffice --version && pdftotext -v
 ### 🤖 Claude Code
 
 ```sh
-/plugin marketplace add <your-org>/swac
+/plugin marketplace add DenysHerasymchuk/swac
 /plugin install swac@swac
 ```
 
@@ -66,14 +65,10 @@ Then use `/swac:onboard` once to build your profile, and `/swac:analyze` with a 
 ### 🧩 Codex
 
 ```sh
-npx skills add <your-org>/swac
+npx skills add DenysHerasymchuk/swac
 ```
 
 Or copy `skills/swac` into `~/.codex/skills/swac` and point your `AGENTS.md` at it (see `AGENTS.md` in this repo).
-
-### ☁️ Claude.ai and Claude Desktop
-
-Zip `skills/swac` and upload it under Settings, Skills. The design check runs as a self-review of the page images there.
 
 ### ⚙️ Configuration (optional)
 

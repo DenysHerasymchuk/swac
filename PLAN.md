@@ -4,7 +4,7 @@
 Tailored CV and cover letter for one job posting or company, rendered as DOCX and PDF in one design, checked like an ATS would, reviewed by an agent for design and consistency. Works for students, mid-level and senior profiles.
 
 ## Decisions
-- Distribution: Claude Code plugin, Codex skill, Claude.ai skill (zip), plain CLI.
+- Distribution: Claude Code plugin, Codex skill, plain CLI.
 - Runtime: Node.js 20+, TypeScript bundled with esbuild to one committed `dist/swac.mjs`. DOCX via the `docx` library, PDF via LibreOffice, page images via poppler.
 - User data (profile, config) lives outside the plugin folder, by default `~/.swac/`; applications are saved in the current folder unless a config says otherwise.
 - Rules decide content and section order; `design-spec.md` decides the look.

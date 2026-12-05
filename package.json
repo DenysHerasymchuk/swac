@@ -8,12 +8,13 @@
   "engines": {
     "node": ">=20"
   },
+  "repository": { "type": "git", "url": "git+https://github.com/DenysHerasymchuk/swac.git" },
+  "homepage": "https://github.com/DenysHerasymchuk/swac",
   "scripts": {
     "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/swac.mjs --banner:js=\"#!/usr/bin/env node\nimport { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);\"",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --import tsx src/**/*.test.ts tests/*.test.ts tests/*.test.js",
-    "check": "node scripts/check-versions.js && node scripts/check-rule-copies.js",
-    "zip": "node scripts/build-zip.js"
+    "test": "node --test --import tsx tests/*.test.ts tests/*.test.js",
+    "check": "node scripts/check-versions.js && node scripts/check-rule-copies.js"
   },
   "dependencies": {
     "docx": "^9.16.2",

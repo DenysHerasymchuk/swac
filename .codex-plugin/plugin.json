@@ -5,6 +5,8 @@
   "author": {
     "name": "swac contributors"
   },
+  "homepage": "https://github.com/DenysHerasymchuk/swac",
+  "repository": "https://github.com/DenysHerasymchuk/swac",
   "license": "MIT",
   "keywords": [
     "cv",

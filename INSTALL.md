@@ -11,7 +11,7 @@
 # Fedora
 sudo dnf install nodejs libreoffice-writer poppler-utils liberation-serif-fonts
 
-# Debian / Ubuntu (check `node -v` is 20 or newer; otherwise use https://github.com/nvm-sh/nvm)
+# Debian / Ubuntu
 sudo apt install nodejs npm libreoffice-writer poppler-utils fonts-liberation2
 
 # macOS (Homebrew)
@@ -33,10 +33,9 @@ node -v && soffice --version && pdftotext -v
 
 | Host | Install | Uninstall |
 | :--- | :--- | :--- |
-| Claude Code | `/plugin marketplace add <your-org>/swac` then `/plugin install swac@swac` | `/plugin uninstall swac@swac` then `/plugin marketplace remove swac` |
-| Codex | `codex plugin marketplace add <your-org>/swac` then `codex plugin add swac@swac` | `codex plugin remove swac@swac` then `codex plugin marketplace remove swac` |
-| Any agent that reads skills (`npx skills`) | `npx skills add <your-org>/swac` | `npx skills remove swac` |
-| Claude.ai / Claude Desktop | Run `npm run build && npm run zip`, then upload `dist/swac-skill.zip` under Settings, Skills | Settings, Skills, remove `swac` |
+| Claude Code | `/plugin marketplace add DenysHerasymchuk/swac` then `/plugin install swac@swac` | `/plugin uninstall swac@swac` then `/plugin marketplace remove swac` |
+| Codex | `codex plugin marketplace add DenysHerasymchuk/swac` then `codex plugin add swac@swac` | `codex plugin remove swac@swac` then `codex plugin marketplace remove swac` |
+| Any agent that reads skills (`npx skills`) | `npx skills add DenysHerasymchuk/swac` | `npx skills remove swac` |
 | CLI only | Clone the repo, run `node dist/swac.mjs --help` | Delete the clone |
 
 Codex without plugins: copy `skills/` into `~/.codex/skills/` and point your `AGENTS.md` at `skills/swac/SKILL.md` (see `AGENTS.md` in this repo).
