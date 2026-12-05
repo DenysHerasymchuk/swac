@@ -109,6 +109,7 @@ async function main(argv: string[]): Promise<void> {
     const { config } = loadConfig();
     const profile = arg(rest, '--profile') ?? resolveProfile(config);
     const selection = arg(rest, '--selection');
+    if (!selection && !existsSync(profile)) throw new Error(`no profile at ${profile}. Run: swac import <your-cv.pdf> --out profile.yaml (or /swac:onboard)`);
     const loaded = selection ? undefined : loadProfile(profile);
     if (loaded) loaded.preferences = { ...config.defaults, ...loaded.preferences };
     const doc: CvDoc = selection ? JSON.parse(readFileSync(selection, 'utf8')) : cvFromProfile(loaded!);

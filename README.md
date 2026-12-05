@@ -99,7 +99,7 @@ Then, from any folder:
 swac import my-cv.pdf --out profile.yaml
 swac render cv --company Acme --role Dev
 swac render letter --letter letter.json --company Acme --role Dev
-swac check Acme-Dev/John-Pork-CV.pdf --posting posting.md
+swac check acme-dev/John-Pork-CV.pdf --posting posting.md
 swac --help
 ```
 
