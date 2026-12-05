@@ -67,7 +67,7 @@ export async function makeFixtures(dir: string): Promise<void> {
   if (proj?.type === 'projects') proj.entries[0].bullets.push(...Array.from({ length: 10 }, (_, i) => `Built React component ${i + 1} with React hooks`));
   docx['stuffed-CV'] = await renderCv(stuffed);
 
-  const letter: LetterDoc = JSON.parse(readFileSync(join(ROOT, 'examples/john-pork-letter.json'), 'utf8'));
+  const letter: LetterDoc = JSON.parse(readFileSync(join(ROOT, 'templates/cover-letter/letter.example.json'), 'utf8'));
   delete letter.logoPath;
   docx['John-Pork-Cover-Letter-SWAC-Cloud'] = await renderLetter(letter);
   // 9 letter header mismatch: different separator and phone
@@ -84,5 +84,5 @@ export async function makeFixtures(dir: string): Promise<void> {
   });
   writeFileSync(join(dir, 'scanned-CV.docx'), await Packer.toBuffer(scan));
   execFileSync('soffice', [`-env:UserInstallation=file://${dir}/lo-profile`, '--headless', '--convert-to', 'pdf', '--outdir', dir, join(dir, 'scanned-CV.docx')], { stdio: 'ignore' });
-  copyFileSync(join(ROOT, 'examples/posting-web.md'), join(dir, 'posting-web.md'));
+  copyFileSync(join(ROOT, 'templates/postings/web-developer.md'), join(dir, 'posting-web.md'));
 }

@@ -27,7 +27,7 @@ function facts(p: ReturnType<typeof loadProfile> | Awaited<ReturnType<typeof imp
 }
 
 test('PDF import reproduces the key facts of the example profile', async () => {
-  const { profile } = await importCv('examples/John-Pork-CV.pdf');
+  const { profile } = await importCv('templates/cv/John-Pork-CV.pdf');
   assert.deepEqual(facts(profile), facts(want));
 });
 
@@ -40,7 +40,7 @@ test('DOCX import gives the same facts as the PDF', async () => {
 });
 
 test('draft YAML loads as a profile and flags what it could not know', async () => {
-  const { yaml } = await importCv('examples/John-Pork-CV.pdf');
+  const { yaml } = await importCv('templates/cv/John-Pork-CV.pdf');
   const dir = mkdtempSync(join(tmpdir(), 'swac-import-'));
   writeFileSync(join(dir, 'p.yaml'), yaml);
   assert.equal(loadProfile(join(dir, 'p.yaml')).identity.email, 'john.pork@example.com');

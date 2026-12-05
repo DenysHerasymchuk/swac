@@ -4,7 +4,7 @@
     <img src="assets/banner-light.png" alt="swac" width="640">
   </picture>
 </p>
-<p align="center"><em>It reads the posting. It keeps your facts. It writes the CV.</em></p>
+<p align="center"><em>You bring the facts. It brings the fit.</em></p>
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-20+-5FA04E?logo=nodedotjs&logoColor=white" alt="Node.js 20+">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT">
 </p>
 
-Skill and plugin that writes a tailored CV and cover letter for one specific job posting or company, and checks them like an applicant tracking system would before you send anything. The CV and the letter come in one fixed style; finished examples for the fictional persona John Pork are in [`examples/`](examples/).
+Skill and plugin that writes a tailored CV and cover letter for one specific job posting or company, and checks them like an applicant tracking system would before you send anything. The CV and the letter come in one fixed style. Editable DOCX and PDF templates of both, for the fictional persona John Pork, are in [`templates/`](templates/) if you want to build your own.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Getting started"> Getting started
 

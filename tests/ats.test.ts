@@ -9,8 +9,8 @@ import { parsePosting } from '../src/ats/posting.js';
 import { makeFixtures } from './fixtures/make.js';
 
 const ROOT = join(import.meta.dirname, '..');
-const web = parsePosting(readFileSync(join(ROOT, 'examples/posting-web.md'), 'utf8'));
-const cloud = parsePosting(readFileSync(join(ROOT, 'examples/posting.md'), 'utf8'));
+const web = parsePosting(readFileSync(join(ROOT, 'templates/postings/web-developer.md'), 'utf8'));
+const cloud = parsePosting(readFileSync(join(ROOT, 'templates/postings/cloud-engineer.md'), 'utf8'));
 let dir: string;
 before(async () => { dir = mkdtempSync(join(tmpdir(), 'swac-ats-')); await makeFixtures(dir); }, { timeout: 120000 });
 const run = async (file: string, t = web) => check(await extract(join(dir, file)), t);
