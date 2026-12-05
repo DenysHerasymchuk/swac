@@ -17188,23 +17188,54 @@ var on = () => !process.env.NO_COLOR && process.env.TERM !== "dumb" && (Boolean(
 var wrap = (open, close) => (s) => on() ? `\x1B[${open}m${s}\x1B[${close}m` : s;
 var bold = wrap("1", "22");
 var dim = wrap("2", "22");
-var white = wrap("97", "39");
+var white = wrap("38;2;255;255;255", "39");
 var blue = wrap("38;2;43;59;255", "39");
 var sand = wrap("38;2;230;219;172", "39");
-var badge = wrap("1;97;48;2;43;59;255", "0");
+var green = wrap("38;2;63;185;80", "39");
+var S = [
+  " ::::::::  ",
+  ":+:    :+: ",
+  "+:+        ",
+  "+#++:++#++ ",
+  "       +#+ ",
+  "#+#    #+# ",
+  " ########  "
+];
+var TICKS = [
+  "       ::    ::",
+  "      :+:   :+:",
+  "::   :::   :+: ",
+  "+#: :++#: :+:  ",
+  " +#:+: +#:+:   ",
+  "  +#+   +#+    ",
+  "   #     #     "
+];
+var AC = [
+  "     :::      ::::::::",
+  "   :+: :+:   :+:    :+:",
+  "  +:+   +:+  +:+",
+  " +#++:++#++: +#+",
+  " +#+     +#+ +#+",
+  " #+#     #+# #+#    #+#",
+  " ###     ###  ########"
+];
+var plain = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
+var center = (lines) => {
+  const width = Math.max(...lines.map((l) => plain(l).length));
+  const pad = " ".repeat(Math.max(0, Math.floor(((process.stdout.columns || 80) - width) / 2)));
+  return lines.map((l) => pad + l);
+};
+var logo = () => center(S.map((s, i2) => `${white(s)}${bold(blue(TICKS[i2]))}${white(AC[i2])}`));
 function initPanel(rows) {
-  const row = (label, value) => `  ${dim(label.padEnd(8))}${value}`;
-  return [
+  const done = (label, value) => `${green("\u2713")} ${label.padEnd(16)}${value}`;
+  const steps = [
+    done("Config written", sand(rows.config)),
+    done("Output folder", white(rows.output)),
+    rows.profileFound ? done("Profile found", white(rows.profile)) : `${dim("\u25CB")} ${"Profile".padEnd(16)}${white(rows.profile)} ${dim("(not found yet)")}`,
     "",
-    `  ${badge(" swac ")} ${blue(bold("\u2713\u2713"))} ${bold(white("initialized"))}`,
-    "",
-    row("config", sand(rows.config)),
-    row("output", white(rows.output)),
-    row("profile", rows.profileFound ? `${white(rows.profile)} ${blue("\u2713")}` : `${white(rows.profile)} ${dim("(not found yet)")}`),
-    "",
-    `  ${dim("next")}    ${rows.profileFound ? `${bold("/swac:analyze")} with a posting` : `${bold("/swac:onboard")} to build your profile, or ${bold("swac import <your-cv.pdf>")}`}`,
-    ""
-  ].join("\n");
+    `${dim("next")}  ${rows.profileFound ? `${bold("/swac:analyze")} with a posting` : `${bold("/swac:onboard")} to build your profile, or ${bold("swac import <your-cv.pdf>")}`}`
+  ];
+  return ["", ...logo(), "", ...center(steps), ""].join("\n");
 }
 
 // src/profile/load.ts
@@ -18282,13 +18313,13 @@ var themeColorChange = ({ theme, lighter, darker }) => {
   };
 };
 var toHsl = (hex) => {
-  const [red, green, blue2] = [
+  const [red, green2, blue2] = [
     0,
     2,
     4
   ].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
-  const max2 = Math.max(red, green, blue2);
-  const min = Math.min(red, green, blue2);
+  const max2 = Math.max(red, green2, blue2);
+  const min = Math.min(red, green2, blue2);
   const lightness = (max2 + min) / 2;
   const range2 = max2 - min;
   if (range2 === 0) return {
@@ -18297,7 +18328,7 @@ var toHsl = (hex) => {
     lightness
   };
   return {
-    hue: (max2 === red ? ((green - blue2) / range2 + 6) % 6 : max2 === green ? (blue2 - red) / range2 + 2 : (red - green) / range2 + 4) * 60,
+    hue: (max2 === red ? ((green2 - blue2) / range2 + 6) % 6 : max2 === green2 ? (blue2 - red) / range2 + 2 : (red - green2) / range2 + 4) * 60,
     saturation: range2 / (1 - Math.abs(2 * lightness - 1)),
     lightness
   };
@@ -18305,7 +18336,7 @@ var toHsl = (hex) => {
 var toHex = ({ hue, saturation, lightness }) => {
   const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
   const second = chroma * (1 - Math.abs(hue / 60 % 2 - 1));
-  const [red, green, blue2] = hue < 60 ? [
+  const [red, green2, blue2] = hue < 60 ? [
     chroma,
     second,
     0
@@ -18333,7 +18364,7 @@ var toHex = ({ hue, saturation, lightness }) => {
   const lowest = lightness - chroma / 2;
   return [
     red,
-    green,
+    green2,
     blue2
   ].map((value) => Math.floor((value + lowest) * 255 + 1e-9).toString(16).padStart(2, "0")).join("").toUpperCase();
 };
@@ -30643,12 +30674,12 @@ var placeholderPattern = ({ start, end }) => new RegExp(`(?<=${escapeRegExp(star
 var FONT = { ascii: "Liberation Serif", hAnsi: "Liberation Serif", cs: "Liberation Serif", eastAsia: "Liberation Serif" };
 var A4 = { width: 11906, height: 16838 };
 var run = (text, o = {}) => new TextRun({ text, font: FONT, size: o.size ?? 21, bold: o.bold, italics: o.italics, smallCaps: o.smallCaps });
-var center = (children, after = 0, before = 0) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before, after, line: 240 }, children });
+var center2 = (children, after = 0, before = 0) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before, after, line: 240 }, children });
 function headerBlock(d) {
   return [
-    center([run(d.name, { size: 52, smallCaps: true })], 0),
-    center([run(d.headline, { size: 23, bold: true })], 0, 40),
-    center([run(d.contact.join(" | "), { size: 20 })], 0, 20)
+    center2([run(d.name, { size: 52, smallCaps: true })], 0),
+    center2([run(d.headline, { size: 23, bold: true })], 0, 40),
+    center2([run(d.contact.join(" | "), { size: 20 })], 0, 20)
   ];
 }
 function ruledHeading(text, o) {
