@@ -1,7 +1,7 @@
 {
   "name": "swac",
   "description": "Tailored CVs and cover letters for a specific job posting or company, with ATS check and a design reviewer agent",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "author": { "name": "swac contributors" },
   "homepage": "https://github.com/DenysHerasymchuk/swac",
   "repository": "https://github.com/DenysHerasymchuk/swac",

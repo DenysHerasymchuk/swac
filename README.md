@@ -128,14 +128,17 @@ Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.png">
-    <img src="assets/how-it-works-light.png" alt="swac flow: posting, analyze, match, you approve, render, check, one folder" width="100%">
+    <img src="assets/how-it-works-light.png" alt="swac flow in five steps: analyze, match, approve, render, check, then one folder per application" width="100%">
   </picture>
 </p>
 
-- **Profile**: your own YAML file (`./profile.yaml`, or `~/.swac/profile.yaml`), outside the plugin, so updates never overwrite your data. Schema in `skills/swac/references/profile-schema.md`.
-- **Template**: one column, real text, standard headings, nothing in headers, footers or text boxes. Details in `skills/swac/references/design-spec.md`.
-- **Levels**: section order adapts to your level (education first early in a career, experience first later, only the last 10 to 12 years in detail for seniors).
-- **Output**: one folder per application. The CV and the letter (PDF and DOCX) sit at the top, working files go in `notes/` and the review output in `review/`.
+swac is a Node and TypeScript command line tool, bundled into one file (`dist/swac.mjs`). The skills tell Claude what to do at each step. The tool does the parts that have to be exact: DOCX through the `docx` library, PDF through LibreOffice in headless mode, and page images and text through poppler for the checks.
+
+Your facts live in one YAML file (`./profile.yaml`, or `~/.swac/profile.yaml`) outside the plugin, so updates never touch your data. Schema in `skills/swac/references/profile-schema.md`.
+
+The template is one column of real text with standard headings and nothing in headers, footers or text boxes, so parsers read it cleanly. Details in `skills/swac/references/design-spec.md`. Section order follows your level: education first early in a career, experience first later, and for seniors only the last 10 to 12 years in detail.
+
+Each application gets its own folder. The CV and the letter (PDF and DOCX) sit at the top, working files go in `notes/` and the review output in `review/`.
 
 ## <img src="https://api.iconify.design/octicon/git-pull-request-24.svg?color=%232F81F7" width="22" height="22" alt="Contributing"> Contributing
 
