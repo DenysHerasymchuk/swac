@@ -11,6 +11,7 @@ Builds a tailored CV and cover letter for one job from the user's profile, rende
 Paths: `swac config` shows the profile path and the settings in force; `swac path --company <c> --role <r>` prints the folder of one application. With no config the profile is `./profile.yaml` (else `~/.swac/profile.yaml`) and everything is saved in `./<company>-<role>/` in the current folder. A config (`~/.swac/config.yaml`, or `./swac.yaml` in a folder) changes folder, file names, formats and defaults; `swac init` writes one. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). One application = one folder: the CV and letter (PDF and DOCX) at the top, working files in `notes/` (posting, match, selection, letter text), review output in `review/`. All reference files are in `references/`; open one only when its step needs it.
 
 ## When to use
+- One go: `/swac:combo` runs steps 1 to 9 for one posting, link or company name.
 - "Tailor my CV for this posting", "write a cover letter for X", "apply to company Y with no posting", "is my CV ATS-safe", "review my CV and letter".
 - Not for interview prep, offers or follow-up emails (parked in `references/interview-roadmap.md`).
 

@@ -31331,6 +31331,30 @@ var splitOut = (s, sep) => {
   if (cur.trim()) out.push(cur.trim());
   return out.filter(Boolean);
 };
+var LINK_LABEL = /^(github|gitlab|bitbucket|demo|live|website|repo|code|link)$/i;
+var ROLE = /\b(developer|engineer|designer|analyst|lead|manager|member|solo|team|main|admin|hackathon|project|intern)\b/i;
+var PROJ_DATE = new RegExp(`(${MONRE})\\s*[-\u2013]\\s*((?:${MONRE}\\s+)?(?:19|20)\\d{2})`, "i");
+function projectHead(head, k, todos) {
+  const [first, ...rest] = splitOut(head, "|");
+  const colon = first.indexOf(": ");
+  const p2 = { name: colon > 0 ? first.slice(0, colon) : first, tagline: colon > 0 ? first.slice(colon + 2) : "", stack: [] };
+  for (const part of rest) {
+    const d = DATE2.exec(part);
+    const m = d ? null : PROJ_DATE.exec(part);
+    if (d || m) {
+      const [from, to] = d ? [d[1], d[2]] : [`${m[1]} ${/(?:19|20)\d{2}/.exec(m[2])[0]}`, m[2]];
+      p2.role = part.replace(d ? DATE2 : PROJ_DATE, "").replace(/[,\s]+$/, "").trim() || void 0;
+      p2.start = ym(from, false, ["projects", k, "start"], todos);
+      p2.end = ym(to, true, ["projects", k, "end"], todos);
+    } else if (LINK.test(part)) p2.link = part;
+    else if (LINK_LABEL.test(part)) continue;
+    else if (ROLE.test(part) && !p2.role) p2.role = part;
+    else if (!p2.stack.length) p2.stack = splitOut(part, ",");
+    else p2.role = p2.role ?? part;
+  }
+  if (!p2.link) todos.push({ path: ["projects", k, "name"], note: "add a proof link (repo or demo)" });
+  return p2;
+}
 function bullets(lines) {
   const out = [];
   let bi = -1;
@@ -31403,20 +31427,7 @@ async function importCv(file) {
   }
   for (const h of heads) {
     const k = projects.length;
-    const [first, ...rest] = splitOut(h.head, "|");
-    const colon = first.indexOf(": ");
-    const p2 = { name: colon > 0 ? first.slice(0, colon) : first, tagline: colon > 0 ? first.slice(colon + 2) : "", stack: [], bullets: bullets(h.lines).map((what) => ({ what })) };
-    for (const part of rest) {
-      const d = DATE2.exec(part);
-      if (d) {
-        p2.role = part.replace(DATE2, "").replace(/[,\s]+$/, "").trim() || void 0;
-        p2.start = ym(d[1], false, ["projects", k, "start"], todos);
-        p2.end = ym(d[2], true, ["projects", k, "end"], todos);
-      } else if (LINK.test(part)) p2.link = part;
-      else if (!p2.stack.length) p2.stack = splitOut(part, ",");
-      else p2.role = p2.role ?? part;
-    }
-    if (!p2.link) todos.push({ path: ["projects", k, "name"], note: "add a proof link (repo or demo)" });
+    const p2 = { ...projectHead(h.head, k, todos), bullets: bullets(h.lines).map((what) => ({ what })) };
     p2.bullets.forEach((b, j) => {
       if (!/\d/.test(b.what)) todos.push({ path: ["projects", k, "bullets", j, "what"], note: "add a number if true" });
     });

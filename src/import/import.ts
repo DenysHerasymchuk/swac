@@ -36,6 +36,32 @@ const splitOut = (s: string, sep: string) => {
   return out.filter(Boolean);
 };
 
+const LINK_LABEL = /^(github|gitlab|bitbucket|demo|live|website|repo|code|link)$/i;
+const ROLE = /\b(developer|engineer|designer|analyst|lead|manager|member|solo|team|main|admin|hackathon|project|intern)\b/i;
+const PROJ_DATE = new RegExp(`(${MONRE})\\s*[-–]\\s*((?:${MONRE}\\s+)?(?:19|20)\\d{2})`, 'i'); // "Apr - May 2026": month without year on the left
+
+/** One project header "Name: tagline | role, dates | stack | link", in any order after the name: each part is classified by what it looks like. */
+export function projectHead(head: string, k: number, todos: Todo[]): Omit<Profile['projects'][0], 'bullets'> {
+  const [first, ...rest] = splitOut(head, '|');
+  const colon = first.indexOf(': ');
+  const p: Omit<Profile['projects'][0], 'bullets'> = { name: colon > 0 ? first.slice(0, colon) : first, tagline: colon > 0 ? first.slice(colon + 2) : '', stack: [] };
+  for (const part of rest) {
+    const d = DATE.exec(part);
+    const m = d ? null : PROJ_DATE.exec(part);
+    if (d || m) {
+      const [from, to] = d ? [d[1], d[2]] : [`${m![1]} ${/(?:19|20)\d{2}/.exec(m![2])![0]}`, m![2]];
+      p.role = part.replace(d ? DATE : PROJ_DATE, '').replace(/[,\s]+$/, '').trim() || undefined;
+      p.start = ym(from, false, ['projects', k, 'start'], todos); p.end = ym(to, true, ['projects', k, 'end'], todos);
+    } else if (LINK.test(part)) p.link = part;
+    else if (LINK_LABEL.test(part)) continue; // a bare label: the TODO below asks for the real link
+    else if (ROLE.test(part) && !p.role) p.role = part;
+    else if (!p.stack.length) p.stack = splitOut(part, ',');
+    else p.role = p.role ?? part;
+  }
+  if (!p.link) todos.push({ path: ['projects', k, 'name'], note: 'add a proof link (repo or demo)' });
+  return p;
+}
+
 function bullets(lines: string[]): string[] {
   const out: string[] = []; let bi = -1;
   for (const l of lines) {
@@ -103,19 +129,7 @@ export async function importCv(file: string): Promise<{ profile: Partial<Profile
   }
   for (const h of heads) {
     const k = projects.length;
-    const [first, ...rest] = splitOut(h.head, '|');
-    const colon = first.indexOf(': ');
-    const p: Profile['projects'][0] = { name: colon > 0 ? first.slice(0, colon) : first, tagline: colon > 0 ? first.slice(colon + 2) : '', stack: [], bullets: bullets(h.lines).map((what) => ({ what })) };
-    for (const part of rest) {
-      const d = DATE.exec(part);
-      if (d) {
-        p.role = part.replace(DATE, '').replace(/[,\s]+$/, '').trim() || undefined;
-        p.start = ym(d[1], false, ['projects', k, 'start'], todos); p.end = ym(d[2], true, ['projects', k, 'end'], todos);
-      } else if (LINK.test(part)) p.link = part;
-      else if (!p.stack.length) p.stack = splitOut(part, ',');
-      else p.role = p.role ?? part;
-    }
-    if (!p.link) todos.push({ path: ['projects', k, 'name'], note: 'add a proof link (repo or demo)' });
+    const p: Profile['projects'][0] = { ...projectHead(h.head, k, todos), bullets: bullets(h.lines).map((what) => ({ what })) };
     p.bullets.forEach((b, j) => { if (!/\d/.test(b.what)) todos.push({ path: ['projects', k, 'bullets', j, 'what'], note: 'add a number if true' }); });
     projects.push(p);
   }

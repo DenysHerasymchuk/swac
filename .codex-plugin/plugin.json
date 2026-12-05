@@ -23,6 +23,7 @@
     "developerName": "swac contributors",
     "category": "Productivity",
     "defaultPrompt": [
+      "Make a CV and cover letter for this job",
       "Tailor my CV for this job posting",
       "Write a cover letter for this company",
       "Check my CV against this posting"

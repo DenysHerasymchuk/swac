@@ -20,7 +20,9 @@
   <a href="../README.md">English</a> &nbsp;·&nbsp; <a href="README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="README.nl.md">Nederlands</a>
 </p>
 
-Skill en plugin die een CV en motivatiebrief op maat schrijft voor één specifieke vacature of bedrijf, en ze controleert zoals een applicant tracking system (ATS) dat doet, voordat je iets verstuurt. CV en brief hebben één vaste stijl. Bewerkbare DOCX- en PDF-sjablonen van beide, voor het fictieve personage John Pork, staan in [`templates/`](../templates/) als je een eigen stijl wilt maken.
+swac schrijft een CV en een motivatiebrief voor één vacature. Geef het een vacaturetekst, een link of alleen een bedrijfsnaam. Het leest de vacature, kiest uit je profiel wat daarvoor het zwaarst weegt, en stopt zodat jij het plan kunt goedkeuren voordat er iets wordt geschreven.
+
+Daarna bouwt het beide documenten als DOCX en PDF in één vaste opmaak, beoordeelt ze zoals een applicant tracking system (ATS) dat doet, en laat een reviewer de layout controleren. Het gebruikt alleen feiten uit je eigen profiel, dus er wordt niets verzonnen. Bewerkbare sjablonen voor het fictieve personage John Pork staan in [`templates/`](../templates/) als je een eigen stijl wilt maken.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Aan de slag"> Aan de slag
 
@@ -58,7 +60,7 @@ choco install poppler
 /plugin install swac@swac
 ```
 
-Gebruik daarna één keer `/swac:onboard` om je profiel op te bouwen, en `/swac:analyze` met een vacaturetekst.
+Gebruik daarna één keer `/swac:onboard` om je profiel op te bouwen, en `/swac:combo` met een vacaturetekst (CV en brief in één keer).
 
 ### 🧩 Codex
 
@@ -114,6 +116,7 @@ Kopieer `templates/cover-letter/letter.example.json` naar `my-letter.json` en pa
 
 | Commando               | Wat het doet                                                                 |
 | :-------------------- | :--------------------------------------------------------------------------- |
+| `/swac:combo`         | CV en motivatiebrief voor één vacature, link of bedrijf in één keer |
 | `/swac:onboard`       | Bouwt je profiel op uit een interview of een bestaand CV                      |
 | `/swac:analyze`       | Haalt harde eisen, trefwoorden en bedrijfsfeiten eruit, daarna een matchrapport         |
 | `/swac:cv`            | CV op maat (DOCX, PDF, tekst)                                                |

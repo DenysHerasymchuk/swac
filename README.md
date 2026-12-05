@@ -20,7 +20,9 @@
   <a href="README.md">English</a> &nbsp;·&nbsp; <a href="i18n/README.uk.md">Українська</a> &nbsp;·&nbsp; <a href="i18n/README.nl.md">Nederlands</a>
 </p>
 
-Skill and plugin that writes a tailored CV and cover letter for one specific job posting or company, and checks them like an applicant tracking system would before you send anything. The CV and the letter come in one fixed style. Editable DOCX and PDF templates of both, for the fictional persona John Pork, are in [`templates/`](templates/) if you want to build your own.
+swac writes a CV and a cover letter for one job. Give it a posting, a link or just a company name. It reads the job, picks what in your profile matters most for it, and stops so you can approve the plan before anything is written.
+
+Then it builds both documents as DOCX and PDF in one fixed layout, scores them the way an applicant tracking system would, and has a reviewer check the layout. It only uses facts from your own profile, so nothing gets invented. Editable templates for the fictional John Pork are in [`templates/`](templates/) if you want to make your own style.
 
 ## <img src="https://api.iconify.design/octicon/rocket-24.svg?color=%232F81F7" width="22" height="22" alt="Getting started"> Getting started
 
@@ -58,7 +60,7 @@ choco install poppler
 /plugin install swac@swac
 ```
 
-Then use `/swac:onboard` once to build your profile, and `/swac:analyze` with a posting.
+Then use `/swac:onboard` once to build your profile, and `/swac:combo` with a posting (CV and letter in one go).
 
 ### 🧩 Codex
 
@@ -113,6 +115,7 @@ Copy `templates/cover-letter/letter.example.json` to `my-letter.json` and change
 
 | Command               | What it does                                                                 |
 | :-------------------- | :--------------------------------------------------------------------------- |
+| `/swac:combo`         | CV and cover letter for one job, link or company in one go (runs the steps below) |
 | `/swac:onboard`       | Builds your profile from an interview or an existing CV                      |
 | `/swac:analyze`       | Extracts must-haves, keywords and company facts, then a match report         |
 | `/swac:cv`            | Tailored CV (DOCX, PDF, text)                                                |

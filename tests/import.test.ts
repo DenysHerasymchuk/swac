@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { parse } from 'yaml';
-import { importCv } from '../src/import/import.js';
+import { importCv, projectHead } from '../src/import/import.js';
 import { loadProfile } from '../src/profile/load.js';
 import { cvFromProfile } from '../src/render/cvdoc.js';
 import { renderCv } from '../src/render/docx-cv.js';
@@ -52,4 +52,16 @@ test('a non-CV file is rejected', async () => {
   const f = join(mkdtempSync(join(tmpdir(), 'swac-import-')), 'x.txt');
   writeFileSync(f, 'hello');
   await assert.rejects(importCv(f), /unsupported file/);
+});
+
+test('project header parts are classified by content, not by position', () => {
+  const todos: { path: (string | number)[]; note: string }[] = [];
+  const a = projectHead('Demo Shop: small web shop | Main developer, team project, Apr - May 2026 | React, Node.js, PostgreSQL, Docker | GitHub', 0, todos);
+  assert.deepEqual([a.role, a.start, a.end, a.stack], ['Main developer, team project', '2026-04', '2026-05', ['React', 'Node.js', 'PostgreSQL', 'Docker']]);
+  assert.equal(a.link, undefined);
+  const b = projectHead('Trail Notes: note app for hikers | Admin-side developer, 3-day hackathon | React, Vite, Framer Motion', 1, todos);
+  assert.deepEqual([b.role, b.stack], ['Admin-side developer, 3-day hackathon', ['React', 'Vite', 'Framer Motion']]);
+  const c = projectHead('Club Site: student club website | React, TypeScript, Vite | GitHub', 2, todos);
+  assert.deepEqual([c.role, c.stack], [undefined, ['React', 'TypeScript', 'Vite']]);
+  assert.equal(todos.filter((t) => /proof link/.test(t.note)).length, 3);
 });
