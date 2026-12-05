@@ -1,0 +1,26 @@
+# swac config. Optional.
+# Global: ~/.swac/config.yaml   Per folder: ./swac.yaml (overrides the global one).
+# Order: command flag, ./swac.yaml, global config, built-in defaults.
+# With no config at all, swac writes to ./<company>-<role>/ in the current folder.
+
+# Where your master profile lives. Default: ./profile.yaml, then ~/.swac/profile.yaml
+profile: ~/.swac/profile.yaml
+
+output:
+  dir: ~/Documents/applications     # base folder, default "." (current folder)
+  layout: "{year}/{company}-{role}" # subfolder per application
+
+# Tokens: {company} {role} {name} lowercase-hyphen, {Company} {Role} {Name} keep case,
+# {date} 2026-12-05, {year} 2026
+names:
+  cv: "{Name}-CV"
+  letter: "{Name}-Cover-Letter-{Company}"
+
+formats: [pdf, docx]              # files to keep
+
+defaults:
+  level: early                    # early | mid | senior, used when the profile has none
+  locale: en
+  page: A4
+  pages_max: 1
+  checkpoint: true                # false = "just do it", skip the approval step

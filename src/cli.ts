@@ -1,6 +1,10 @@
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
+import { rmSync } from 'node:fs';
+import { createInterface } from 'node:readline/promises';
+import { stringify } from 'yaml';
+import { applicationDir, fileBase, GLOBAL_CONFIG, loadConfig, LOCAL_CONFIG, resolveProfile, type Config } from './config/config.js';
 import { loadProfile } from './profile/load.js';
 import { cvFromProfile, type CvDoc } from './render/cvdoc.js';
 import { renderCv } from './render/docx-cv.js';
@@ -15,8 +19,11 @@ import { wordCount, type LetterDoc } from './render/letterdoc.js';
 
 const HELP = `swac <command>
   import <cv.pdf|cv.docx> [--out <yaml>]                                       draft profile from an existing CV
-  render cv --profile <yaml> [--selection <json>] --out <dir> [--name <base>]   CV as DOCX + PDF
-  render letter --letter <json> --out <dir> [--logo <png>] [--signature <png>]    cover letter as DOCX + PDF
+  init [--local] [--dir <path>] [--profile <path>] [--layout <tpl>] [--yes]    write a config (global, or ./swac.yaml with --local)
+  config                                                                       show the settings swac will use here
+  path --company <c> --role <r>                                                folder for one application
+  render cv [--profile <yaml>] [--selection <json>] (--out <dir> | --company <c> --role <r>) [--name <base>]
+  render letter --letter <json> (--out <dir> | --company <c> --role <r>) [--logo <png>] [--signature <png>]
   check <cv.pdf|cv.docx> --posting <posting.md> [--json]                       ATS estimate
   check --layout <pdf> [--kind cv|letter] [--docx <docx>] [--pages-max <n>] [--header-of <cv.pdf>]   layout lint, exit 2 on fail
   review-prep <folder> [--pages-max <n>]                                       page images, text and layout report
@@ -29,6 +36,44 @@ function arg(args: string[], flag: string): string | undefined {
 
 export function toPdf(docx: string, outDir: string): void {
   execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', outDir, docx], { stdio: 'ignore' });
+}
+
+/** Target folder: --out wins, else the config layout from --company and --role. */
+function targetDir(rest: string[], config: Config, who: string): string {
+  const out = arg(rest, '--out');
+  if (out) return resolve(out);
+  const company = arg(rest, '--company'), role = arg(rest, '--role');
+  if (!company || !role) throw new Error('give --out <dir>, or --company and --role');
+  return applicationDir(config, { company, role, name: who });
+}
+
+/** Drop the formats the config does not keep (always keeps at least one). */
+function keepFormats(dir: string, base: string, config: Config): string {
+  const keep: string[] = config.formats.length ? config.formats : ['pdf'];
+  for (const ext of ['pdf', 'docx'] as const) if (!keep.includes(ext)) rmSync(join(dir, `${base}.${ext}`), { force: true });
+  return keep.map((e) => `${base}.${e}`).join(' and ');
+}
+
+async function init(rest: string[]): Promise<void> {
+  const local = rest.includes('--local');
+  const target = local ? LOCAL_CONFIG(process.cwd()) : GLOBAL_CONFIG();
+  if (existsSync(target)) throw new Error(`${target} already exists; edit it by hand`);
+  const ask = async (q: string, def: string, flag: string): Promise<string> => {
+    const given = arg(rest, flag);
+    if (given !== undefined) return given;
+    if (rest.includes('--yes') || !process.stdin.isTTY) return def;
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const a = (await rl.question(`${q} [${def}]: `)).trim();
+    rl.close();
+    return a || def;
+  };
+  const dir = await ask('Folder for your applications', '.', '--dir');
+  const layout = await ask('Subfolder per application', '{company}-{role}', '--layout');
+  const profile = await ask('Path to your profile (empty = auto)', '', '--profile');
+  const cfg = { ...(profile ? { profile } : {}), output: { dir, layout }, names: { cv: '{Name}-CV', letter: '{Name}-Cover-Letter-{Company}' }, formats: ['pdf', 'docx'], defaults: { checkpoint: true } };
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, stringify(cfg));
+  console.log(`wrote ${target}`);
 }
 
 async function main(argv: string[]): Promise<void> {
@@ -46,37 +91,51 @@ async function main(argv: string[]): Promise<void> {
     }
     return;
   }
+  if (cmd === 'init') return init([sub, ...rest].filter(Boolean) as string[]);
+  if (cmd === 'config') {
+    const { config, sources } = loadConfig();
+    console.log(JSON.stringify({ sources: sources.length ? sources : ['(none: built-in defaults)'], profile: resolveProfile(config), ...config }, null, 2));
+    return;
+  }
+  if (cmd === 'path') {
+    const { config } = loadConfig();
+    console.log(targetDir([sub, ...rest].filter(Boolean) as string[], config, ''));
+    return;
+  }
   if (cmd === 'render' && sub === 'cv') {
-    const profile = arg(rest, '--profile');
-    const out = arg(rest, '--out');
-    if (!profile || !out) throw new Error('render cv needs --profile and --out');
+    const { config } = loadConfig();
+    const profile = arg(rest, '--profile') ?? resolveProfile(config);
     const selection = arg(rest, '--selection');
-    const doc: CvDoc = selection ? JSON.parse(readFileSync(selection, 'utf8')) : cvFromProfile(loadProfile(profile));
-    const dir = resolve(out);
+    const loaded = selection ? undefined : loadProfile(profile);
+    if (loaded) loaded.preferences = { ...config.defaults, ...loaded.preferences };
+    const doc: CvDoc = selection ? JSON.parse(readFileSync(selection, 'utf8')) : cvFromProfile(loaded!);
+    const company = arg(rest, '--company') ?? '';
+    const dir = targetDir(rest, config, doc.name);
     mkdirSync(dir, { recursive: true });
-    const base = arg(rest, '--name') ?? `${doc.name.replace(/\s+/g, '-')}-CV`;
+    const base = arg(rest, '--name') ?? fileBase(config, 'cv', { name: doc.name, company });
     const docx = join(dir, `${base}.docx`);
     writeFileSync(docx, await renderCv(doc));
     toPdf(docx, dir);
-    console.log(`wrote ${base}.docx and ${base}.pdf in ${dir}`);
+    console.log(`wrote ${keepFormats(dir, base, config)} in ${dir}`);
     return;
   }
   if (cmd === 'render' && sub === 'letter') {
+    const { config } = loadConfig();
     const file = arg(rest, '--letter');
-    const out = arg(rest, '--out');
-    if (!file || !out) throw new Error('render letter needs --letter and --out');
+    if (!file) throw new Error('render letter needs --letter <json>');
     const doc: LetterDoc = JSON.parse(readFileSync(file, 'utf8'));
     doc.logoPath = arg(rest, '--logo') ?? doc.logoPath;
     doc.signaturePath = arg(rest, '--signature') ?? doc.signaturePath;
     const words = wordCount(doc);
     if (words < 300 || words > 400) console.warn(`warning: letter body is ${words} words (target 300 to 400)`);
-    const dir = resolve(out);
+    const company = arg(rest, '--company') ?? '';
+    const dir = targetDir(rest, config, doc.name);
     mkdirSync(dir, { recursive: true });
-    const base = arg(rest, '--name') ?? `${doc.name.replace(/\s+/g, '-')}-Cover-Letter`;
+    const base = arg(rest, '--name') ?? fileBase(config, 'letter', { name: doc.name, company });
     const docx = join(dir, `${base}.docx`);
     writeFileSync(docx, await renderLetter(doc));
     toPdf(docx, dir);
-    console.log(`wrote ${base}.docx and ${base}.pdf in ${dir} (${words} words)`);
+    console.log(`wrote ${keepFormats(dir, base, config)} in ${dir} (${words} words)`);
     return;
   }
   if (cmd === 'check' && (sub === '--layout' || rest.includes('--layout'))) {

@@ -1,6 +1,6 @@
 ---
 name: swac-onboard
-description: Use when the user has no swac profile yet, wants to update ~/.swac/profile.yaml, or wants to import an existing CV into a profile.
+description: Use when the user has no swac profile yet, wants to update their profile file, or wants to import an existing CV into a profile.
 ---
 
 # swac-onboard

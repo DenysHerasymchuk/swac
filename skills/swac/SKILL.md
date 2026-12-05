@@ -8,7 +8,7 @@ description: Use when the user wants to apply for a job and needs a tailored CV 
 ## Overview
 Builds a tailored CV and cover letter for one job from the user's profile, renders DOCX and PDF in one design, scores ATS readability, and has a reviewer check the pages. **Facts come only from the profile. You choose order, emphasis and wording; you never add a claim.**
 
-Paths: profile `~/.swac/profile.yaml`; one folder per application `~/.swac/applications/<company>-<role>/`. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). All reference files are in `references/`; open one only when its step needs it.
+Paths: `swac config` shows the profile path and the settings in force; `swac path --company <c> --role <r>` prints the folder of one application. With no config the profile is `./profile.yaml` (else `~/.swac/profile.yaml`) and everything is saved in `./<company>-<role>/` in the current folder. A config (`~/.swac/config.yaml`, or `./swac.yaml` in a folder) changes folder, file names, formats and defaults; `swac init` writes one. CLI: `node ${CLAUDE_PLUGIN_ROOT}/dist/swac.mjs <command>` (`--help` lists commands). All reference files are in `references/`; open one only when its step needs it.
 
 ## When to use
 - "Tailor my CV for this posting", "write a cover letter for X", "apply to company Y with no posting", "is my CV ATS-safe", "review my CV and letter".
@@ -18,11 +18,11 @@ Paths: profile `~/.swac/profile.yaml`; one folder per application `~/.swac/appli
 | Step | Do | Read |
 |---|---|---|
 | 1 Onboard (once) | No profile: import an existing CV with `swac import <file>` or interview the user. Confirm level (early, mid, senior). | `profile-schema.md` |
-| 2 Analyze | Posting by paste, URL (ask for paste if blocked) or company name only (search the web for what they build, values, news). Write `posting.md`: title, must-haves, nice-to-haves, keywords as spelled, how the team works, language, company facts. Output language = posting language. End the file with these lines (comma lists, `!` after a core skill): `must:`, `nice:`, `titles:`, `education:`, `certs:`, `technical: yes/no`. `swac check` reads them; see `examples/posting.md`. | |
+| 2 Analyze | Posting by paste, URL (ask for paste if blocked) or company name only (search the web for what they build, values, news). Write `posting.md` in the application folder: title, must-haves, nice-to-haves, keywords as spelled, how the team works, language, company facts. Output language = posting language. End the file with these lines (comma lists, `!` after a core skill): `must:`, `nice:`, `titles:`, `education:`, `certs:`, `technical: yes/no`. `swac check` reads them; see `examples/posting.md`. | |
 | 3 Match | Map every requirement to proof in the profile. List gaps with what to say; write `match.md`. | `rubric.md` |
 | 4 Checkpoint | Show order, summary, kept and cut lines with reasons, skills groups, letter hook. Wait for OK. Skip only when the user says "just do it". | `conflicts.md` |
-| 5 Render CV | Write `selection.json`, humanize the summary and bullets, run `swac render cv`. | `rubric.md`, `design-spec.md`, `humanize.md` |
-| 6 Render letter | Write the text, humanize it, run `swac render letter`. No posting: speculative application. | `cover-letter.md`, `design-spec.md`, `humanize.md` |
+| 5 Render CV | Write `selection.json`, humanize the summary and bullets, run `swac render cv --company <c> --role <r>`. | `rubric.md`, `design-spec.md`, `humanize.md` |
+| 6 Render letter | Write the text, humanize it, run `swac render letter --letter letter.json --company <c> --role <r>`. No posting: speculative application. | `cover-letter.md`, `design-spec.md`, `humanize.md` |
 | 7 Check | `swac check <cv.pdf> --posting posting.md`. Fix knockouts and major issues. | `ats-rules.md` |
 | 8 Review | `swac review-prep <folder>`, launch agent `swac-reviewer` on the folder, fix blockers, re-render, re-review (max 2 rounds). No subagent tool: run the checklist in `agents/swac-reviewer.md` yourself on the page images. Save `review.md`. | |
 | 9 Deliver | Give the folder path, ATS estimate, review result and the three biggest cuts or changes. | |

@@ -75,6 +75,22 @@ Or copy `skills/swac` into `~/.codex/skills/swac` and point your `AGENTS.md` at 
 
 Zip `skills/swac` and upload it under Settings, Skills. The design check runs as a self-review of the page images there.
 
+### ⚙️ Configuration (optional)
+
+With no config, swac saves each application in its own folder in the
+current directory, like `./swac-cloud-junior-cloud-engineer/`. To save
+somewhere else, run:
+
+```sh
+node dist/swac.mjs init           # global: ~/.swac/config.yaml
+node dist/swac.mjs init --local   # this folder only: ./swac.yaml
+node dist/swac.mjs config         # show what swac will use here
+```
+
+The config sets the output folder and its layout, file names, the
+formats to keep, the profile location and defaults. A `./swac.yaml`
+overrides the global one. See `templates/config.example.yaml`.
+
 ### 💻 CLI only
 
 ```sh
@@ -101,7 +117,7 @@ node dist/swac.mjs --help
   </picture>
 </p>
 
-- **Profile**: `~/.swac/profile.yaml`, outside the plugin, so updates never overwrite your data. Schema in `skills/swac/references/profile-schema.md`.
+- **Profile**: your own YAML file (`./profile.yaml`, or `~/.swac/profile.yaml`), outside the plugin, so updates never overwrite your data. Schema in `skills/swac/references/profile-schema.md`.
 - **Template**: one column, real text, standard headings, nothing in headers, footers or text boxes. Details in `skills/swac/references/design-spec.md`.
 - **Levels**: section order adapts to your level (education first early in a career, experience first later, only the last 10 to 12 years in detail for seniors).
 

@@ -41,7 +41,7 @@ node -v && soffice --version && pdftotext -v
 
 Codex without plugins: copy `skills/` into `~/.codex/skills/` and point your `AGENTS.md` at `skills/swac/SKILL.md` (see `AGENTS.md` in this repo).
 
-Your profile and applications live in `~/.swac/`. Uninstalling never touches that folder. Delete it by hand if you want it gone.
+Your profile and config live in `~/.swac/` and your applications in the folders you chose (default: the folder you ran swac in). Uninstalling never touches any of them. Delete them by hand if you want them gone.
 
 ## Slash commands and skills
 

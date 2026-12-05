@@ -1506,7 +1506,7 @@ var require_stringify = __commonJS({
         props.push(doc.directives.tagString(tag));
       return props.join(" ");
     }
-    function stringify(item, ctx, onComment, onChompKeep) {
+    function stringify2(item, ctx, onComment, onChompKeep) {
       if (identity.isPair(item))
         return item.toString(ctx, onComment, onChompKeep);
       if (identity.isAlias(item)) {
@@ -1535,7 +1535,7 @@ var require_stringify = __commonJS({
 ${ctx.indent}${str}`;
     }
     exports.createStringifyContext = createStringifyContext;
-    exports.stringify = stringify;
+    exports.stringify = stringify2;
   }
 });
 
@@ -1545,7 +1545,7 @@ var require_stringifyPair = __commonJS({
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
-    var stringify = require_stringify();
+    var stringify2 = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyPair({ key, value }, ctx, onComment, onChompKeep) {
       const { allNullValues, doc, indent: indent2, indentStep, options: { commentString, indentSeq, simpleKeys } } = ctx;
@@ -1567,7 +1567,7 @@ var require_stringifyPair = __commonJS({
       });
       let keyCommentDone = false;
       let chompKeep = false;
-      let str = stringify.stringify(key, ctx, () => keyCommentDone = true, () => chompKeep = true);
+      let str = stringify2.stringify(key, ctx, () => keyCommentDone = true, () => chompKeep = true);
       if (!explicitKey && !ctx.inFlow && str.length > 1024) {
         if (simpleKeys)
           throw new Error("With simple keys, single line scalar must not span more than 1024 characters");
@@ -1619,7 +1619,7 @@ ${indent2}:`;
         ctx.indent = ctx.indent.substring(2);
       }
       let valueCommentDone = false;
-      const valueStr = stringify.stringify(value, ctx, () => valueCommentDone = true, () => chompKeep = true);
+      const valueStr = stringify2.stringify(value, ctx, () => valueCommentDone = true, () => chompKeep = true);
       let ws = " ";
       if (keyComment || vsb || vcb) {
         ws = vsb ? "\n" : "";
@@ -1760,7 +1760,7 @@ var require_addPairToJSMap = __commonJS({
     "use strict";
     var log = require_log();
     var merge = require_merge();
-    var stringify = require_stringify();
+    var stringify2 = require_stringify();
     var identity = require_identity();
     var toJS = require_toJS();
     function addPairToJSMap(ctx, map, { key, value }) {
@@ -1796,7 +1796,7 @@ var require_addPairToJSMap = __commonJS({
       if (typeof jsKey !== "object")
         return String(jsKey);
       if (identity.isNode(key) && ctx?.doc) {
-        const strCtx = stringify.createStringifyContext(ctx.doc, {});
+        const strCtx = stringify2.createStringifyContext(ctx.doc, {});
         strCtx.anchors = /* @__PURE__ */ new Set();
         for (const node of ctx.anchors.keys())
           strCtx.anchors.add(node.anchor);
@@ -1863,12 +1863,12 @@ var require_stringifyCollection = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyCollection.js"(exports) {
     "use strict";
     var identity = require_identity();
-    var stringify = require_stringify();
+    var stringify2 = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyCollection(collection, ctx, options) {
       const flow = ctx.inFlow ?? collection.flow;
-      const stringify2 = flow ? stringifyFlowCollection : stringifyBlockCollection;
-      return stringify2(collection, ctx, options);
+      const stringify3 = flow ? stringifyFlowCollection : stringifyBlockCollection;
+      return stringify3(collection, ctx, options);
     }
     function stringifyBlockCollection({ comment, items }, ctx, { blockItemPrefix, flowChars, itemIndent, onChompKeep, onComment }) {
       const { indent: indent2, options: { commentString } } = ctx;
@@ -1893,7 +1893,7 @@ var require_stringifyCollection = __commonJS({
           }
         }
         chompKeep = false;
-        let str2 = stringify.stringify(item, itemCtx, () => comment2 = null, () => chompKeep = true);
+        let str2 = stringify2.stringify(item, itemCtx, () => comment2 = null, () => chompKeep = true);
         if (comment2)
           str2 += stringifyComment.lineComment(str2, itemIndent, commentString(comment2));
         if (chompKeep && comment2)
@@ -1960,7 +1960,7 @@ ${indent2}${line}` : "\n";
         }
         if (comment)
           reqNewline = true;
-        let str = stringify.stringify(item, itemCtx, () => comment = null);
+        let str = stringify2.stringify(item, itemCtx, () => comment = null);
         reqNewline || (reqNewline = lines.length > linesAtValue || str.includes("\n"));
         if (i2 < items.length - 1) {
           str += ",";
@@ -3321,7 +3321,7 @@ var require_stringifyDocument = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyDocument.js"(exports) {
     "use strict";
     var identity = require_identity();
-    var stringify = require_stringify();
+    var stringify2 = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyDocument(doc, options) {
       const lines = [];
@@ -3336,7 +3336,7 @@ var require_stringifyDocument = __commonJS({
       }
       if (hasDirectives)
         lines.push("---");
-      const ctx = stringify.createStringifyContext(doc, options);
+      const ctx = stringify2.createStringifyContext(doc, options);
       const { commentString } = ctx.options;
       if (doc.commentBefore) {
         if (lines.length !== 1)
@@ -3358,7 +3358,7 @@ var require_stringifyDocument = __commonJS({
           contentComment = doc.contents.comment;
         }
         const onChompKeep = contentComment ? void 0 : () => chompKeep = true;
-        let body2 = stringify.stringify(doc.contents, ctx, () => contentComment = null, onChompKeep);
+        let body2 = stringify2.stringify(doc.contents, ctx, () => contentComment = null, onChompKeep);
         if (contentComment)
           body2 += stringifyComment.lineComment(body2, "", commentString(contentComment));
         if ((body2[0] === "|" || body2[0] === ">") && lines[lines.length - 1] === "---") {
@@ -3366,7 +3366,7 @@ var require_stringifyDocument = __commonJS({
         } else
           lines.push(body2);
       } else {
-        lines.push(stringify.stringify(doc.contents, ctx));
+        lines.push(stringify2.stringify(doc.contents, ctx));
       }
       if (doc.directives?.docEnd) {
         if (doc.comment) {
@@ -5502,7 +5502,7 @@ var require_cst_scalar = __commonJS({
 var require_cst_stringify = __commonJS({
   "node_modules/yaml/dist/parse/cst-stringify.js"(exports) {
     "use strict";
-    var stringify = (cst) => "type" in cst ? stringifyToken(cst) : stringifyItem(cst);
+    var stringify2 = (cst) => "type" in cst ? stringifyToken(cst) : stringifyItem(cst);
     function stringifyToken(token) {
       switch (token.type) {
         case "block-scalar": {
@@ -5555,7 +5555,7 @@ var require_cst_stringify = __commonJS({
         res += stringifyToken(value);
       return res;
     }
-    exports.stringify = stringify;
+    exports.stringify = stringify2;
   }
 });
 
@@ -7266,7 +7266,7 @@ var require_public_api = __commonJS({
       }
       return doc;
     }
-    function parse2(src, reviver, options) {
+    function parse3(src, reviver, options) {
       let _reviver = void 0;
       if (typeof reviver === "function") {
         _reviver = reviver;
@@ -7285,7 +7285,7 @@ var require_public_api = __commonJS({
       }
       return doc.toJS(Object.assign({ reviver: _reviver }, options));
     }
-    function stringify(value, replacer2, options) {
+    function stringify2(value, replacer2, options) {
       let _replacer = null;
       if (typeof replacer2 === "function" || Array.isArray(replacer2)) {
         _replacer = replacer2;
@@ -7307,10 +7307,10 @@ var require_public_api = __commonJS({
         return value.toString(options);
       return new Document3.Document(value, _replacer, options).toString(options);
     }
-    exports.parse = parse2;
+    exports.parse = parse3;
     exports.parseAllDocuments = parseAllDocuments;
     exports.parseDocument = parseDocument;
-    exports.stringify = stringify;
+    exports.stringify = stringify2;
   }
 });
 
@@ -7454,16 +7454,16 @@ var require_safe_buffer = __commonJS({
       }
       return Buffer2(arg2, encodingOrOffset, length);
     };
-    SafeBuffer.alloc = function(size, fill, encoding) {
+    SafeBuffer.alloc = function(size, fill2, encoding) {
       if (typeof size !== "number") {
         throw new TypeError("Argument must be a number");
       }
       var buf = Buffer2(size);
-      if (fill !== void 0) {
+      if (fill2 !== void 0) {
         if (typeof encoding === "string") {
-          buf.fill(fill, encoding);
+          buf.fill(fill2, encoding);
         } else {
-          buf.fill(fill);
+          buf.fill(fill2);
         }
       } else {
         buf.fill(0);
@@ -7647,7 +7647,7 @@ var require_BufferList = __commonJS({
         this.head = this.tail = null;
         this.length = 0;
       };
-      BufferList.prototype.join = function join3(s) {
+      BufferList.prototype.join = function join4(s) {
         if (this.length === 0) return "";
         var p2 = this.head;
         var ret = "" + p2.data;
@@ -9622,8 +9622,8 @@ var require_lib2 = __commonJS({
         return this;
       }
       var p2 = this.constructor;
-      return this.then(resolve3, reject2);
-      function resolve3(value) {
+      return this.then(resolve4, reject2);
+      function resolve4(value) {
         function yes() {
           return value;
         }
@@ -9776,8 +9776,8 @@ var require_lib2 = __commonJS({
       }
       return out;
     }
-    Promise2.resolve = resolve2;
-    function resolve2(value) {
+    Promise2.resolve = resolve3;
+    function resolve3(value) {
       if (value instanceof this) {
         return value;
       }
@@ -10312,10 +10312,10 @@ var require_utils = __commonJS({
           if (typeof Blob.prototype.arrayBuffer !== "undefined") {
             return data.arrayBuffer();
           } else if (typeof FileReader !== "undefined") {
-            return new external.Promise(function(resolve2, reject) {
+            return new external.Promise(function(resolve3, reject) {
               var reader = new FileReader();
               reader.onload = function(e) {
-                resolve2(e.target.result);
+                resolve3(e.target.result);
               };
               reader.onerror = function(e) {
                 reject(e.target.error);
@@ -10874,7 +10874,7 @@ var require_StreamHelper = __commonJS({
       }
     }
     function accumulate(helper, updateCallback) {
-      return new external.Promise(function(resolve2, reject) {
+      return new external.Promise(function(resolve3, reject) {
         var dataArray = [];
         var chunkType = helper._internalType, resultType = helper._outputType, mimeType = helper._mimeType;
         helper.on("data", function(data, meta) {
@@ -10888,7 +10888,7 @@ var require_StreamHelper = __commonJS({
         }).on("end", function() {
           try {
             var result = transformZipOutput(resultType, concat(chunkType, dataArray), mimeType);
-            resolve2(result);
+            resolve3(result);
           } catch (e) {
             reject(e);
           }
@@ -13914,7 +13914,7 @@ var require_inftrees = __commonJS({
       var used = 0;
       var huff = 0;
       var incr;
-      var fill;
+      var fill2;
       var low;
       var mask;
       var next;
@@ -14014,12 +14014,12 @@ var require_inftrees = __commonJS({
           here_val = 0;
         }
         incr = 1 << len - drop;
-        fill = 1 << curr;
-        min = fill;
+        fill2 = 1 << curr;
+        min = fill2;
         do {
-          fill -= incr;
-          table[next + (huff >> drop) + fill] = here_bits << 24 | here_op << 16 | here_val | 0;
-        } while (fill !== 0);
+          fill2 -= incr;
+          table[next + (huff >> drop) + fill2] = here_bits << 24 | here_op << 16 | here_val | 0;
+        } while (fill2 !== 0);
         incr = 1 << len - 1;
         while (huff & incr) {
           incr >>= 1;
@@ -17001,7 +17001,7 @@ var require_load = __commonJS({
     var Crc32Probe = require_Crc32Probe();
     var nodejsUtils = require_nodejsUtils();
     function checkEntryCRC32(zipEntry) {
-      return new external.Promise(function(resolve2, reject) {
+      return new external.Promise(function(resolve3, reject) {
         var worker = zipEntry.decompressed.getContentWorker().pipe(new Crc32Probe());
         worker.on("error", function(e) {
           reject(e);
@@ -17009,7 +17009,7 @@ var require_load = __commonJS({
           if (worker.streamInfo.crc32 !== zipEntry.decompressed.crc32) {
             reject(new Error("Corrupted zip : CRC32 mismatch"));
           } else {
-            resolve2();
+            resolve3();
           }
         }).resume();
       });
@@ -17107,16 +17107,88 @@ var require_lib3 = __commonJS({
 });
 
 // src/cli.ts
-import { existsSync as existsSync2, mkdirSync, writeFileSync as writeFileSync2, readFileSync as readFileSync6 } from "node:fs";
+var import_yaml4 = __toESM(require_dist(), 1);
+import { existsSync as existsSync3, mkdirSync, writeFileSync as writeFileSync2, readFileSync as readFileSync7 } from "node:fs";
 import { execFileSync as execFileSync5 } from "node:child_process";
-import { dirname, join as join2, resolve } from "node:path";
+import { dirname, join as join3, resolve as resolve2 } from "node:path";
+import { rmSync } from "node:fs";
+import { createInterface } from "node:readline/promises";
+
+// src/config/config.ts
+var import_yaml = __toESM(require_dist(), 1);
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
+var DEFAULTS = {
+  output: { dir: ".", layout: "{company}-{role}" },
+  names: { cv: "{Name}-CV", letter: "{Name}-Cover-Letter-{Company}" },
+  formats: ["pdf", "docx"],
+  defaults: { checkpoint: true }
+};
+var GLOBAL_CONFIG = () => join(process.env.SWAC_HOME ?? join(homedir(), ".swac"), "config.yaml");
+var LOCAL_CONFIG = (cwd) => join(cwd, "swac.yaml");
+var expand = (p2, cwd) => resolve(cwd, p2.replace(/^~(?=$|\/)/, homedir()));
+function read(path) {
+  if (!existsSync(path)) return {};
+  const data = (0, import_yaml.parse)(readFileSync(path, "utf8"));
+  return data && typeof data === "object" ? data : {};
+}
+function loadConfig(cwd = process.cwd()) {
+  const sources = [];
+  let config = structuredClone(DEFAULTS);
+  for (const path of [GLOBAL_CONFIG(), LOCAL_CONFIG(cwd)]) {
+    if (!existsSync(path)) continue;
+    const c = read(path);
+    sources.push(path);
+    config = {
+      ...config,
+      ...c.profile ? { profile: c.profile } : {},
+      output: { ...config.output, ...c.output },
+      names: { ...config.names, ...c.names },
+      formats: c.formats ?? config.formats,
+      defaults: { ...config.defaults, ...c.defaults }
+    };
+  }
+  return { config, sources };
+}
+function resolveProfile(config, cwd = process.cwd()) {
+  if (config.profile) return expand(config.profile, cwd);
+  const local = join(cwd, "profile.yaml");
+  return existsSync(local) ? local : join(process.env.SWAC_HOME ?? join(homedir(), ".swac"), "profile.yaml");
+}
+var words = (s) => s.trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+var lower = (s) => words(s).toLowerCase();
+function fill(template, t) {
+  const d = t.date ?? /* @__PURE__ */ new Date();
+  const iso = d.toISOString().slice(0, 10);
+  const map = {
+    company: lower(t.company ?? ""),
+    Company: words(t.company ?? ""),
+    role: lower(t.role ?? ""),
+    Role: words(t.role ?? ""),
+    name: lower(t.name ?? ""),
+    Name: words(t.name ?? ""),
+    date: iso,
+    year: iso.slice(0, 4)
+  };
+  return template.replace(/\{(\w+)\}/g, (_, k) => {
+    if (!(k in map)) throw new Error(`unknown token {${k}} in "${template}"`);
+    return map[k];
+  }).replace(/-{2,}/g, "-").replace(/(^|\/)-+|-+(?=\/|$)/g, "$1");
+}
+function applicationDir(config, t, cwd = process.cwd()) {
+  return join(expand(config.output.dir, cwd), fill(config.output.layout, t));
+}
+function fileBase(config, kind, t) {
+  return fill(config.names[kind], t);
+}
 
 // src/profile/load.ts
-var import_yaml = __toESM(require_dist(), 1);
-import { readFileSync } from "node:fs";
+var import_yaml2 = __toESM(require_dist(), 1);
+import { readFileSync as readFileSync2 } from "node:fs";
 var REQUIRED = ["identity", "experience", "projects", "education", "certifications", "skills", "languages"];
 function loadProfile(path) {
-  const data = (0, import_yaml.parse)(readFileSync(path, "utf8"));
+  const data = (0, import_yaml2.parse)(readFileSync2(path, "utf8"));
   for (const key of REQUIRED) {
     if (data[key] === void 0) throw new Error(`profile: missing "${key}" in ${path}`);
     if (data[key] === null && key !== "identity") data[key] = [];
@@ -18526,7 +18598,7 @@ var CurrentSection = class extends XmlComponent {
     this.root.push("SECTION");
   }
 };
-var createShading = ({ fill, color, type }) => createColorElement("w:shd", [
+var createShading = ({ fill: fill2, color, type }) => createColorElement("w:shd", [
   {
     keys: {
       color: "w:fill",
@@ -18534,7 +18606,7 @@ var createShading = ({ fill, color, type }) => createColorElement("w:shd", [
       tint: "w:themeFillTint",
       shade: "w:themeFillShade"
     },
-    color: fill
+    color: fill2
   },
   {
     keys: COLOR_ATTRIBUTES,
@@ -18667,16 +18739,16 @@ var nanoid = (size = 21) => {
   return id;
 };
 var paddedWords = (data) => {
-  const words = new Int32Array(Math.ceil((data.length + 9) / 64) * 16);
-  for (let index = 0; index < data.length; index++) words[index >> 2] |= data[index] << 24 - (index & 3) * 8;
-  words[data.length >> 2] |= 128 << 24 - (data.length & 3) * 8;
-  words[words.length - 2] = Math.floor(data.length / 536870912);
-  words[words.length - 1] = data.length * 8;
-  return words;
+  const words2 = new Int32Array(Math.ceil((data.length + 9) / 64) * 16);
+  for (let index = 0; index < data.length; index++) words2[index >> 2] |= data[index] << 24 - (index & 3) * 8;
+  words2[data.length >> 2] |= 128 << 24 - (data.length & 3) * 8;
+  words2[words2.length - 2] = Math.floor(data.length / 536870912);
+  words2[words2.length - 1] = data.length * 8;
+  return words2;
 };
-var bytesOfWords = (words) => {
-  const bytes = new Uint8Array(words.length * 4);
-  for (let index = 0; index < bytes.length; index++) bytes[index] = words[index >> 2] >>> 24 - (index & 3) * 8;
+var bytesOfWords = (words2) => {
+  const bytes = new Uint8Array(words2.length * 4);
+  for (let index = 0; index < bytes.length; index++) bytes[index] = words2[index >> 2] >>> 24 - (index & 3) * 8;
   return bytes;
 };
 var rotateLeft = (word, bits2) => word << bits2 | word >>> 32 - bits2;
@@ -18691,11 +18763,11 @@ var SHA1_INITIAL_HASH = [
 var SHA1_ROUND_CONSTANTS = Int32Array.of(1518500249, 1859775393, 2400959708, 3395469782);
 var sha1Schedule = /* @__PURE__ */ new Int32Array(80);
 var sha1 = (data) => {
-  const words = paddedWords(data);
+  const words2 = paddedWords(data);
   const schedule = sha1Schedule;
   let [h0, h1, h2, h3, h4] = SHA1_INITIAL_HASH;
-  for (let block = 0; block < words.length; block += 16) {
-    schedule.set(words.subarray(block, block + 16));
+  for (let block = 0; block < words2.length; block += 16) {
+    schedule.set(words2.subarray(block, block + 16));
     for (let t = 16; t < 80; t++) schedule[t] = rotateLeft(schedule[t - 3] ^ schedule[t - 8] ^ schedule[t - 14] ^ schedule[t - 16], 1);
     let [a, b, c, d, e] = [
       h0,
@@ -18742,11 +18814,11 @@ var SHA256_INITIAL_HASH = [
 ];
 var sha256Schedule = /* @__PURE__ */ new Int32Array(64);
 var sha256 = (data) => {
-  const words = paddedWords(data);
+  const words2 = paddedWords(data);
   const schedule = sha256Schedule;
   let [h0, h1, h2, h3, h4, h5, h6, h7] = SHA256_INITIAL_HASH;
-  for (let block = 0; block < words.length; block += 16) {
-    schedule.set(words.subarray(block, block + 16));
+  for (let block = 0; block < words2.length; block += 16) {
+    schedule.set(words2.subarray(block, block + 16));
     for (let t = 16; t < 64; t++) {
       const early = schedule[t - 15];
       const late = schedule[t - 2];
@@ -20578,9 +20650,9 @@ var numberFieldOf = (instruction) => {
       (_picture = picture) !== null && _picture !== void 0 || (picture = value);
     } else if (part.startsWith("\\*")) {
       const name = argument();
-      const lower = name.toLowerCase();
-      if (CASE_FORMATS.has(lower)) capitals.push(lower);
-      else if (name !== "" && !PLAIN_FORMATS.has(lower)) {
+      const lower2 = name.toLowerCase();
+      if (CASE_FORMATS.has(lower2)) capitals.push(lower2);
+      else if (name !== "" && !PLAIN_FORMATS.has(lower2)) {
         var _numberFormat;
         written && (written = numberFormat === void 0 && numberWriterOf(name) !== void 0);
         (_numberFormat = numberFormat) !== null && _numberFormat !== void 0 || (numberFormat = name);
@@ -20843,9 +20915,9 @@ var textOfRunContent = (element) => {
 };
 var textOf$1 = (paragraph) => {
   const fields = [];
-  const read = (element) => {
+  const read2 = (element) => {
     const name = nameOf$4(element);
-    if (name !== void 0 && TEXT_CONTAINERS.has(name)) return childrenOf$1(element).map(read).join("");
+    if (name !== void 0 && TEXT_CONTAINERS.has(name)) return childrenOf$1(element).map(read2).join("");
     if (name === "w:fldChar") {
       const type = attributeOf(element, "w:fldCharType");
       if (type === "begin") fields.push(false);
@@ -20855,7 +20927,7 @@ var textOf$1 = (paragraph) => {
     }
     return fields.every(Boolean) ? textOfRunContent(element) : "";
   };
-  return childrenOf$1(paragraph).map(read).join("");
+  return childrenOf$1(paragraph).map(read2).join("");
 };
 var bookmarkMarksOf = (element) => {
   const name = nameOf$4(element);
@@ -28478,14 +28550,14 @@ var import_events = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
     return ret;
   }
   function once(emitter, name) {
-    return new Promise(function(resolve2, reject) {
+    return new Promise(function(resolve3, reject) {
       function errorListener(err2) {
         emitter.removeListener(name, resolver);
         reject(err2);
       }
       function resolver() {
         if (typeof emitter.removeListener === "function") emitter.removeListener("error", errorListener);
-        resolve2([].slice.call(arguments));
+        resolve3([].slice.call(arguments));
       }
       eventTargetAgnosticAddListener(emitter, name, resolver, { once: true });
       if (name !== "error") addErrorHandlerIfEventEmitter(emitter, errorListener, { once: true });
@@ -28679,7 +28751,7 @@ var Packer = class Packer2 {
   static toStream(file, prettify, overrides = []) {
     const stream = new Stream();
     const files = this.compiler.compile(file, convertPrettifyType(prettify), overrides);
-    new Promise((resolve2) => setTimeout(resolve2)).then(() => zipOutput(zipFiles(files), "nodebuffer", mimeTypeOf(file))).then((data) => {
+    new Promise((resolve3) => setTimeout(resolve3)).then(() => zipOutput(zipFiles(files), "nodebuffer", mimeTypeOf(file))).then((data) => {
       stream.emit("data", data);
       stream.emit("end");
     }, (error) => stream.emit("error", error));
@@ -29048,8 +29120,8 @@ var contentsOf = (parts, binaryParts) => {
       }
     })();
     if (decoded !== void 0 && has(decoded)) return decoded;
-    const lower = path.toLowerCase();
-    return [...parts.keys(), ...binaryParts.keys()].find((key) => key.toLowerCase() === lower);
+    const lower2 = path.toLowerCase();
+    return [...parts.keys(), ...binaryParts.keys()].find((key) => key.toLowerCase() === lower2);
   };
   const findRelationship = (from, id) => {
     const relationships = parts.get(relationshipsPathOf(from));
@@ -29194,7 +29266,7 @@ var renumberFitTextAvoiding = (idsInDocument) => {
 var isStream = (data) => typeof data === "object" && data !== null && "on" in data && typeof data.on === "function";
 var isZipArchive = (data) => typeof data === "object" && data !== null && "generateAsync" in data && typeof data.generateAsync === "function";
 var isBlob = (data) => ["[object Blob]", "[object File]"].includes(Object.prototype.toString.call(data));
-var readStream = (stream) => new Promise((resolve2, reject) => {
+var readStream = (stream) => new Promise((resolve3, reject) => {
   const chunks = [];
   stream.on("data", (chunk) => {
     if (ArrayBuffer.isView(chunk)) chunks.push(new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength));
@@ -29212,7 +29284,7 @@ var readStream = (stream) => new Promise((resolve2, reject) => {
       bytes.set(chunk, offset);
       return offset + chunk.length;
     }, 0);
-    resolve2(bytes);
+    resolve3(bytes);
   });
 });
 var bytesOf$1 = (function() {
@@ -29542,8 +29614,8 @@ var readImportedDocuments = (function() {
       for (const { attributes = {} } of (_rootOf$elements = (_rootOf = rootOf(relationships)) === null || _rootOf === void 0 ? void 0 : _rootOf.elements) !== null && _rootOf$elements !== void 0 ? _rootOf$elements : []) {
         const target = resolveTarget(sourceOfRelationships(path), String(attributes.Target));
         const data = binaryParts.get(target);
-        const read = attributes.Type === IMPORT && attributes.TargetMode !== "External" && data ? yield readPackage(data) : void 0;
-        if (read) imported.set(target, read);
+        const read2 = attributes.Type === IMPORT && attributes.TargetMode !== "External" && data ? yield readPackage(data) : void 0;
+        if (read2) imported.set(target, read2);
       }
     }
     return imported;
@@ -30648,7 +30720,7 @@ async function renderCv(doc) {
 // src/ats/extract.ts
 var import_jszip = __toESM(require_lib3(), 1);
 import { execFileSync } from "node:child_process";
-import { readFileSync as readFileSync2, statSync } from "node:fs";
+import { readFileSync as readFileSync3, statSync } from "node:fs";
 import { basename } from "node:path";
 var BULLETS = /^[•▪●–*➤]\s+/;
 function normalise(text) {
@@ -30687,13 +30759,13 @@ function pdf(file) {
     }
   }
   const images = run3("pdfimages", ["-list", file]).split("\n").slice(2).filter(Boolean).length;
-  const words = lines.join(" ").split(/\s+/).filter(Boolean).length;
+  const words2 = lines.join(" ").split(/\s+/).filter(Boolean).length;
   const contactInHeaderFooter = EMAIL.test(bandText) && !EMAIL.test(bodyText) || PHONE.test(bandText) && !PHONE.test(bodyText);
-  const scanned = words < 40 || images >= pages && words / pages < 25;
-  return { fileName: basename(file), format: "pdf", bytes: statSync(file).size, pages, lines, words, multiColumn, contactInHeaderFooter, tables: 0, textBoxes: 0, images, scanned };
+  const scanned = words2 < 40 || images >= pages && words2 / pages < 25;
+  return { fileName: basename(file), format: "pdf", bytes: statSync(file).size, pages, lines, words: words2, multiColumn, contactInHeaderFooter, tables: 0, textBoxes: 0, images, scanned };
 }
 async function docx(file) {
-  const zip = await import_jszip.default.loadAsync(readFileSync2(file));
+  const zip = await import_jszip.default.loadAsync(readFileSync3(file));
   const doc = await zip.file("word/document.xml")?.async("string") ?? "";
   if (!doc) throw new Error("not a DOCX: word/document.xml missing");
   const para2 = (xml) => [...xml.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map((p2) => [...p2[0].matchAll(/<w:t[^>]*>([^<]*)<\/w:t>|<w:tab\/>/g)].map((t) => t[1] ?? " ").join(""));
@@ -30704,14 +30776,14 @@ async function docx(file) {
   for (const n of Object.keys(zip.files).filter((n2) => /word\/(header|footer)\d*\.xml$/.test(n2))) hf += para2(await zip.file(n).async("string")).join(" ");
   const body2 = lines.join(" ");
   const app = await zip.file("docProps/app.xml")?.async("string") ?? "";
-  const words = body2.split(/\s+/).filter(Boolean).length;
+  const words2 = body2.split(/\s+/).filter(Boolean).length;
   return {
     fileName: basename(file),
     format: "docx",
     bytes: statSync(file).size,
-    pages: Number(/<Pages>(\d+)<\/Pages>/.exec(app)?.[1]) || Math.max(1, Math.ceil(words / 500)),
+    pages: Number(/<Pages>(\d+)<\/Pages>/.exec(app)?.[1]) || Math.max(1, Math.ceil(words2 / 500)),
     lines,
-    words,
+    words: words2,
     multiColumn: /<w:cols [^>]*w:num="([2-9])"/.test(doc),
     contactInHeaderFooter: EMAIL.test(hf) && !EMAIL.test(body2) || PHONE.test(hf) && !PHONE.test(body2),
     tables: (doc.match(/<w:tbl>/g) ?? []).length,
@@ -30721,7 +30793,7 @@ async function docx(file) {
   };
 }
 async function extract(file) {
-  const head = readFileSync2(file).subarray(0, 4).toString("latin1");
+  const head = readFileSync3(file).subarray(0, 4).toString("latin1");
   if (head.startsWith("%PDF")) return pdf(file);
   if (head.startsWith("PK")) return docx(file);
   throw new Error("unsupported file: only PDF and DOCX");
@@ -30861,7 +30933,7 @@ function check(x2, t, today = /* @__PURE__ */ new Date()) {
     return { kind: bestKind, count };
   };
   const hit = /* @__PURE__ */ new Map();
-  const resolve2 = (skill) => {
+  const resolve3 = (skill) => {
     const e = evidence(skill);
     if (e.kind) return { credit: CREDIT[e.kind], section: e.kind, count: e.count };
     for (const [from, tos] of Object.entries(IMPLIES)) if (tos.includes(skill) && evidence(from).kind) return { credit: 0.5, section: `implied by ${from}`, count: 0 };
@@ -30869,7 +30941,7 @@ function check(x2, t, today = /* @__PURE__ */ new Date()) {
   };
   const all = [...t.must.map((m) => m.skill), ...t.nice];
   for (const s of all) {
-    const r = resolve2(s);
+    const r = resolve3(s);
     if (r) hit.set(s, r);
   }
   const skillItems = body2("skills").join(" ").split(/[,:]/).length;
@@ -30926,8 +30998,8 @@ function check(x2, t, today = /* @__PURE__ */ new Date()) {
   put("q.quantified", q >= 0.4 ? 5 : q >= 0.2 ? 3 : q > 0 ? 1 : 0, 5, "Few bullets contain a number.", "Add the size, time saved or result where true.");
   const av = share((b) => ACTION_VERBS.has(b.split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, "")));
   put("q.action-verbs", av >= 0.6 ? 4 : av >= 0.3 ? 2 : 0, 4, "Many bullets do not start with an action verb.", "Start bullets with Built, Led, Reduced, Automated.");
-  const words = stuffing ? x2.words - body2("skills").join(" ").split(/\s+/).length : x2.words;
-  put("q.length", words >= 300 && words <= 900 && x2.pages <= 2 ? 3 : words >= 200 && words <= 1200 ? 1 : 0, 3, `CV has ${words} words.`, "Aim for 300 to 900 words.");
+  const words2 = stuffing ? x2.words - body2("skills").join(" ").split(/\s+/).length : x2.words;
+  put("q.length", words2 >= 300 && words2 <= 900 && x2.pages <= 2 ? 3 : words2 >= 200 && words2 <= 1200 ? 1 : 0, 3, `CV has ${words2} words.`, "Aim for 300 to 900 words.");
   const dated = [...exp, ...sec("education")].flatMap((s) => s.lines).filter((l) => DATE.test(l)).map((l) => DATE.exec(l));
   const bad = dated.some((d) => mIdx(d[1], false) > mIdx(d[2], true)) || dated.some((d) => mIdx(d[1], false) > today.getFullYear() * 12 + today.getMonth());
   const styles = new Set(dated.map((d) => /[a-z]/i.test(d[1]) ? "mon-year" : "year"));
@@ -30990,14 +31062,14 @@ function parsePosting(text) {
   const get = (key) => text.split("\n").filter((l) => new RegExp(`^\\s*[-*]?\\s*${key}\\s*:`, "i").test(l)).flatMap((l) => list(l.slice(l.indexOf(":") + 1)));
   const must = get("must").map((s) => ({ skill: s.replace(/!$/, "").toLowerCase(), weight: s.endsWith("!") ? 3 : 1 }));
   if (!must.length) throw new Error('posting needs a "must:" line (comma-separated must-have skills)');
-  const lower = (k) => get(k).map((s) => s.toLowerCase());
-  return { must, nice: lower("nice"), certs: lower("certs"), titles: lower("titles"), education: lower("education"), technical: !/^\s*technical\s*:\s*no/im.test(text) };
+  const lower2 = (k) => get(k).map((s) => s.toLowerCase());
+  return { must, nice: lower2("nice"), certs: lower2("certs"), titles: lower2("titles"), education: lower2("education"), technical: !/^\s*technical\s*:\s*no/im.test(text) };
 }
 
 // src/review/layout.ts
 var import_jszip2 = __toESM(require_lib3(), 1);
 import { execFileSync as execFileSync2 } from "node:child_process";
-import { readFileSync as readFileSync3, statSync as statSync2 } from "node:fs";
+import { readFileSync as readFileSync4, statSync as statSync2 } from "node:fs";
 import { basename as basename2 } from "node:path";
 var MARGIN2 = { cv: 36, letter: 54 };
 var TOL = 3;
@@ -31012,9 +31084,9 @@ function readPages(pdf2) {
   return xml.split("<page ").slice(1).map((pg) => {
     const w = Number(/width="([\d.]+)"/.exec(pg)[1]), h = Number(/height="([\d.]+)"/.exec(pg)[1]);
     const un = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-    const words = [...pg.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g)].map((m) => ({ x0: +m[1], y0: +m[2], x1: +m[3], y1: +m[4], t: un(m[5]) }));
+    const words2 = [...pg.matchAll(/<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)<\/word>/g)].map((m) => ({ x0: +m[1], y0: +m[2], x1: +m[3], y1: +m[4], t: un(m[5]) }));
     const rows = [];
-    for (const wd of [...words].sort((a, b) => a.y1 - b.y1 || a.x0 - b.x0)) {
+    for (const wd of [...words2].sort((a, b) => a.y1 - b.y1 || a.x0 - b.x0)) {
       const r = rows.find((q) => Math.abs(q.y - wd.y1) <= 2);
       if (r) r.words.push(wd);
       else rows.push({ y: wd.y1, words: [wd], text: "", x0: 0, x1: 0 });
@@ -31026,11 +31098,11 @@ function readPages(pdf2) {
       r.x1 = Math.max(...r.words.map((x2) => x2.x1));
     }
     rows.sort((a, b) => a.y - b.y);
-    return { w, h, rows, words };
+    return { w, h, rows, words: words2 };
   });
 }
 async function docxParts(docx2) {
-  const zip = await import_jszip2.default.loadAsync(readFileSync3(docx2));
+  const zip = await import_jszip2.default.loadAsync(readFileSync4(docx2));
   const doc = await zip.file("word/document.xml")?.async("string") ?? "";
   let hf = "";
   for (const n of Object.keys(zip.files).filter((n2) => /word\/(header|footer)\d*\.xml$/.test(n2)))
@@ -31114,23 +31186,23 @@ function formatLayout(title2, rs) {
 
 // src/review/prep.ts
 import { execFileSync as execFileSync3 } from "node:child_process";
-import { existsSync, readdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync as existsSync2, readdirSync, writeFileSync } from "node:fs";
+import { join as join2 } from "node:path";
 async function reviewPrep(folder, pagesMax = 1) {
   const files = readdirSync(folder);
   const find = (re) => files.find((f) => re.test(f));
   const found = [];
   const cv = find(/cv\.pdf$/i), letter = find(/(cover-?letter[^/]*|letter)\.pdf$/i);
-  if (cv) found.push({ kind: "cv", name: "cv", pdf: join(folder, cv) });
-  if (letter) found.push({ kind: "letter", name: "letter", pdf: join(folder, letter) });
+  if (cv) found.push({ kind: "cv", name: "cv", pdf: join2(folder, cv) });
+  if (letter) found.push({ kind: "letter", name: "letter", pdf: join2(folder, letter) });
   if (!found.length) throw new Error(`no CV or cover letter PDF in ${folder}`);
   const report = [];
   const all = [];
   for (const f of found) {
     const docx2 = f.pdf.replace(/\.pdf$/, ".docx");
-    f.docx = existsSync(docx2) ? docx2 : void 0;
-    execFileSync3("pdftoppm", ["-r", "110", "-png", f.pdf, join(folder, f.name)]);
-    writeFileSync(join(folder, `${f.name}.txt`), execFileSync3("pdftotext", ["-layout", f.pdf, "-"], { encoding: "utf8" }));
+    f.docx = existsSync2(docx2) ? docx2 : void 0;
+    execFileSync3("pdftoppm", ["-r", "110", "-png", f.pdf, join2(folder, f.name)]);
+    writeFileSync(join2(folder, `${f.name}.txt`), execFileSync3("pdftotext", ["-layout", f.pdf, "-"], { encoding: "utf8" }));
     const rs = await layoutCheck({ pdf: f.pdf, docx: f.docx, kind: f.kind, pagesMax });
     all.push(...rs);
     report.push(formatLayout(f.name, rs));
@@ -31140,25 +31212,25 @@ async function reviewPrep(folder, pagesMax = 1) {
     all.push(...rs);
     report.push(formatLayout("header (CV vs letter)", rs));
   }
-  writeFileSync(join(folder, "layout.md"), "# Layout check\n\n```\n" + report.join("\n\n") + "\n```\n");
+  writeFileSync(join2(folder, "layout.md"), "# Layout check\n\n```\n" + report.join("\n\n") + "\n```\n");
   console.log(report.join("\n\n"));
   return all;
 }
 
 // src/import/import.ts
-var import_yaml2 = __toESM(require_dist(), 1);
+var import_yaml3 = __toESM(require_dist(), 1);
 
 // src/import/read.ts
 var import_jszip3 = __toESM(require_lib3(), 1);
 import { execFileSync as execFileSync4 } from "node:child_process";
-import { readFileSync as readFileSync4 } from "node:fs";
+import { readFileSync as readFileSync5 } from "node:fs";
 async function readRaw(file) {
-  const head = readFileSync4(file).subarray(0, 4).toString("latin1");
+  const head = readFileSync5(file).subarray(0, 4).toString("latin1");
   if (head.startsWith("%PDF")) {
     return execFileSync4("pdftotext", ["-layout", file, "-"], { encoding: "utf8", maxBuffer: 64e6 }).normalize("NFKC").replace(/\f/g, "\n").split("\n").map((l) => l.replace(/\s+$/, "")).filter((l) => l.trim());
   }
   if (!head.startsWith("PK")) throw new Error("unsupported file: only PDF and DOCX");
-  const zip = await import_jszip3.default.loadAsync(readFileSync4(file));
+  const zip = await import_jszip3.default.loadAsync(readFileSync5(file));
   const xml = await zip.file("word/document.xml")?.async("string");
   if (!xml) throw new Error("not a DOCX: word/document.xml missing");
   return [...xml.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map((p2) => {
@@ -31352,7 +31424,7 @@ async function importCv(file) {
   const profile = { identity: { name, headline, location, phone, email, links }, ...seeds.length ? { summary: { seeds } } : {}, experience, projects, education, certifications, skills, languages };
   if (!email) todos.push({ path: ["identity", "email"], note: "no email found: required" });
   if (!phone) todos.push({ path: ["identity", "phone"], note: "no phone found: required" });
-  const doc = new import_yaml2.Document(profile);
+  const doc = new import_yaml3.Document(profile);
   doc.commentBefore = ' DRAFT profile imported from a CV. Review every line; fix the TODO notes. Nothing here was invented.\n preferences: add "preferences: { level: early | mid | senior }" yourself.';
   let n = 0;
   for (const t of todos) {
@@ -31366,10 +31438,10 @@ async function importCv(file) {
 }
 
 // src/render/docx-letter.ts
-import { readFileSync as readFileSync5 } from "node:fs";
+import { readFileSync as readFileSync6 } from "node:fs";
 var MARGIN3 = 1080;
 function pic(path, heightPx) {
-  const data = readFileSync5(path);
+  const data = readFileSync6(path);
   const w = data.readUInt32BE(16);
   const h = data.readUInt32BE(20);
   return new ImageRun({ type: "png", data, transformation: { width: Math.round(w / h * heightPx), height: heightPx } });
@@ -31422,8 +31494,11 @@ function wordCount(d) {
 // src/cli.ts
 var HELP = `swac <command>
   import <cv.pdf|cv.docx> [--out <yaml>]                                       draft profile from an existing CV
-  render cv --profile <yaml> [--selection <json>] --out <dir> [--name <base>]   CV as DOCX + PDF
-  render letter --letter <json> --out <dir> [--logo <png>] [--signature <png>]    cover letter as DOCX + PDF
+  init [--local] [--dir <path>] [--profile <path>] [--layout <tpl>] [--yes]    write a config (global, or ./swac.yaml with --local)
+  config                                                                       show the settings swac will use here
+  path --company <c> --role <r>                                                folder for one application
+  render cv [--profile <yaml>] [--selection <json>] (--out <dir> | --company <c> --role <r>) [--name <base>]
+  render letter --letter <json> (--out <dir> | --company <c> --role <r>) [--logo <png>] [--signature <png>]
   check <cv.pdf|cv.docx> --posting <posting.md> [--json]                       ATS estimate
   check --layout <pdf> [--kind cv|letter] [--docx <docx>] [--pages-max <n>] [--header-of <cv.pdf>]   layout lint, exit 2 on fail
   review-prep <folder> [--pages-max <n>]                                       page images, text and layout report
@@ -31435,6 +31510,39 @@ function arg(args, flag) {
 function toPdf(docx2, outDir) {
   execFileSync5("soffice", ["--headless", "--convert-to", "pdf", "--outdir", outDir, docx2], { stdio: "ignore" });
 }
+function targetDir(rest, config, who) {
+  const out = arg(rest, "--out");
+  if (out) return resolve2(out);
+  const company = arg(rest, "--company"), role = arg(rest, "--role");
+  if (!company || !role) throw new Error("give --out <dir>, or --company and --role");
+  return applicationDir(config, { company, role, name: who });
+}
+function keepFormats(dir, base, config) {
+  const keep = config.formats.length ? config.formats : ["pdf"];
+  for (const ext of ["pdf", "docx"]) if (!keep.includes(ext)) rmSync(join3(dir, `${base}.${ext}`), { force: true });
+  return keep.map((e) => `${base}.${e}`).join(" and ");
+}
+async function init(rest) {
+  const local = rest.includes("--local");
+  const target = local ? LOCAL_CONFIG(process.cwd()) : GLOBAL_CONFIG();
+  if (existsSync3(target)) throw new Error(`${target} already exists; edit it by hand`);
+  const ask = async (q, def, flag) => {
+    const given = arg(rest, flag);
+    if (given !== void 0) return given;
+    if (rest.includes("--yes") || !process.stdin.isTTY) return def;
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const a = (await rl.question(`${q} [${def}]: `)).trim();
+    rl.close();
+    return a || def;
+  };
+  const dir = await ask("Folder for your applications", ".", "--dir");
+  const layout = await ask("Subfolder per application", "{company}-{role}", "--layout");
+  const profile = await ask("Path to your profile (empty = auto)", "", "--profile");
+  const cfg = { ...profile ? { profile } : {}, output: { dir, layout }, names: { cv: "{Name}-CV", letter: "{Name}-Cover-Letter-{Company}" }, formats: ["pdf", "docx"], defaults: { checkpoint: true } };
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync2(target, (0, import_yaml4.stringify)(cfg));
+  console.log(`wrote ${target}`);
+}
 async function main(argv) {
   const [cmd, sub, ...rest] = argv;
   if (cmd === "import") {
@@ -31443,44 +31551,58 @@ async function main(argv) {
     const out = arg(rest, "--out");
     if (!out) console.log(yaml);
     else {
-      if (existsSync2(out)) throw new Error(`${out} already exists; choose another --out so no profile is overwritten`);
-      mkdirSync(dirname(resolve(out)), { recursive: true });
+      if (existsSync3(out)) throw new Error(`${out} already exists; choose another --out so no profile is overwritten`);
+      mkdirSync(dirname(resolve2(out)), { recursive: true });
       writeFileSync2(out, yaml);
       console.log(`wrote draft profile ${out} (${todos} TODO notes to resolve)`);
     }
     return;
   }
+  if (cmd === "init") return init([sub, ...rest].filter(Boolean));
+  if (cmd === "config") {
+    const { config, sources } = loadConfig();
+    console.log(JSON.stringify({ sources: sources.length ? sources : ["(none: built-in defaults)"], profile: resolveProfile(config), ...config }, null, 2));
+    return;
+  }
+  if (cmd === "path") {
+    const { config } = loadConfig();
+    console.log(targetDir([sub, ...rest].filter(Boolean), config, ""));
+    return;
+  }
   if (cmd === "render" && sub === "cv") {
-    const profile = arg(rest, "--profile");
-    const out = arg(rest, "--out");
-    if (!profile || !out) throw new Error("render cv needs --profile and --out");
+    const { config } = loadConfig();
+    const profile = arg(rest, "--profile") ?? resolveProfile(config);
     const selection = arg(rest, "--selection");
-    const doc = selection ? JSON.parse(readFileSync6(selection, "utf8")) : cvFromProfile(loadProfile(profile));
-    const dir = resolve(out);
+    const loaded = selection ? void 0 : loadProfile(profile);
+    if (loaded) loaded.preferences = { ...config.defaults, ...loaded.preferences };
+    const doc = selection ? JSON.parse(readFileSync7(selection, "utf8")) : cvFromProfile(loaded);
+    const company = arg(rest, "--company") ?? "";
+    const dir = targetDir(rest, config, doc.name);
     mkdirSync(dir, { recursive: true });
-    const base = arg(rest, "--name") ?? `${doc.name.replace(/\s+/g, "-")}-CV`;
-    const docx2 = join2(dir, `${base}.docx`);
+    const base = arg(rest, "--name") ?? fileBase(config, "cv", { name: doc.name, company });
+    const docx2 = join3(dir, `${base}.docx`);
     writeFileSync2(docx2, await renderCv(doc));
     toPdf(docx2, dir);
-    console.log(`wrote ${base}.docx and ${base}.pdf in ${dir}`);
+    console.log(`wrote ${keepFormats(dir, base, config)} in ${dir}`);
     return;
   }
   if (cmd === "render" && sub === "letter") {
+    const { config } = loadConfig();
     const file = arg(rest, "--letter");
-    const out = arg(rest, "--out");
-    if (!file || !out) throw new Error("render letter needs --letter and --out");
-    const doc = JSON.parse(readFileSync6(file, "utf8"));
+    if (!file) throw new Error("render letter needs --letter <json>");
+    const doc = JSON.parse(readFileSync7(file, "utf8"));
     doc.logoPath = arg(rest, "--logo") ?? doc.logoPath;
     doc.signaturePath = arg(rest, "--signature") ?? doc.signaturePath;
-    const words = wordCount(doc);
-    if (words < 300 || words > 400) console.warn(`warning: letter body is ${words} words (target 300 to 400)`);
-    const dir = resolve(out);
+    const words2 = wordCount(doc);
+    if (words2 < 300 || words2 > 400) console.warn(`warning: letter body is ${words2} words (target 300 to 400)`);
+    const company = arg(rest, "--company") ?? "";
+    const dir = targetDir(rest, config, doc.name);
     mkdirSync(dir, { recursive: true });
-    const base = arg(rest, "--name") ?? `${doc.name.replace(/\s+/g, "-")}-Cover-Letter`;
-    const docx2 = join2(dir, `${base}.docx`);
+    const base = arg(rest, "--name") ?? fileBase(config, "letter", { name: doc.name, company });
+    const docx2 = join3(dir, `${base}.docx`);
     writeFileSync2(docx2, await renderLetter(doc));
     toPdf(docx2, dir);
-    console.log(`wrote ${base}.docx and ${base}.pdf in ${dir} (${words} words)`);
+    console.log(`wrote ${keepFormats(dir, base, config)} in ${dir} (${words2} words)`);
     return;
   }
   if (cmd === "check" && (sub === "--layout" || rest.includes("--layout"))) {
@@ -31496,14 +31618,14 @@ async function main(argv) {
   }
   if (cmd === "review-prep") {
     if (!sub) throw new Error("review-prep needs a folder");
-    const rs = await reviewPrep(resolve(sub), Number(arg(rest, "--pages-max") ?? 1));
+    const rs = await reviewPrep(resolve2(sub), Number(arg(rest, "--pages-max") ?? 1));
     process.exitCode = rs.some((r) => !r.ok) ? 2 : 0;
     return;
   }
   if (cmd === "check") {
     const posting = arg(rest, "--posting");
     if (!sub || !posting) throw new Error("check needs <file> and --posting <posting.md>");
-    const r = check(await extract(sub), parsePosting(readFileSync6(posting, "utf8")));
+    const r = check(await extract(sub), parsePosting(readFileSync7(posting, "utf8")));
     console.log(rest.includes("--json") ? JSON.stringify(r, null, 2) : format(r));
     process.exitCode = r.knockouts.length ? 2 : 0;
     return;
