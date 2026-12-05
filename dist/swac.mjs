@@ -11414,8 +11414,8 @@ var require_common = __commonJS({
         return [].concat.apply([], chunks);
       }
     };
-    exports.setTyped = function(on) {
-      if (on) {
+    exports.setTyped = function(on2) {
+      if (on2) {
         exports.Buf8 = Uint8Array;
         exports.Buf16 = Uint16Array;
         exports.Buf32 = Int32Array;
@@ -12813,15 +12813,15 @@ var require_deflate = __commonJS({
       if (!strm) {
         return Z_STREAM_ERROR;
       }
-      var wrap = 1;
+      var wrap2 = 1;
       if (level === Z_DEFAULT_COMPRESSION) {
         level = 6;
       }
       if (windowBits < 0) {
-        wrap = 0;
+        wrap2 = 0;
         windowBits = -windowBits;
       } else if (windowBits > 15) {
-        wrap = 2;
+        wrap2 = 2;
         windowBits -= 16;
       }
       if (memLevel < 1 || memLevel > MAX_MEM_LEVEL || method !== Z_DEFLATED || windowBits < 8 || windowBits > 15 || level < 0 || level > 9 || strategy < 0 || strategy > Z_FIXED) {
@@ -12833,7 +12833,7 @@ var require_deflate = __commonJS({
       var s = new DeflateState();
       strm.state = s;
       s.strm = strm;
-      s.wrap = wrap;
+      s.wrap = wrap2;
       s.gzhead = null;
       s.w_bits = windowBits;
       s.w_size = 1 << s.w_bits;
@@ -13126,7 +13126,7 @@ var require_deflate = __commonJS({
       var dictLength = dictionary.length;
       var s;
       var str, n;
-      var wrap;
+      var wrap2;
       var avail;
       var next;
       var input;
@@ -13135,16 +13135,16 @@ var require_deflate = __commonJS({
         return Z_STREAM_ERROR;
       }
       s = strm.state;
-      wrap = s.wrap;
-      if (wrap === 2 || wrap === 1 && s.status !== INIT_STATE || s.lookahead) {
+      wrap2 = s.wrap;
+      if (wrap2 === 2 || wrap2 === 1 && s.status !== INIT_STATE || s.lookahead) {
         return Z_STREAM_ERROR;
       }
-      if (wrap === 1) {
+      if (wrap2 === 1) {
         strm.adler = adler32(strm.adler, dictionary, dictLength, 0);
       }
       s.wrap = 0;
       if (dictLength >= s.w_size) {
-        if (wrap === 0) {
+        if (wrap2 === 0) {
           zero(s.head);
           s.strstart = 0;
           s.block_start = 0;
@@ -13184,7 +13184,7 @@ var require_deflate = __commonJS({
       strm.next_in = next;
       strm.input = input;
       strm.avail_in = avail;
-      s.wrap = wrap;
+      s.wrap = wrap2;
       return Z_OK;
     }
     exports.deflateInit = deflateInit;
@@ -14204,17 +14204,17 @@ var require_inflate = __commonJS({
       return inflateResetKeep(strm);
     }
     function inflateReset2(strm, windowBits) {
-      var wrap;
+      var wrap2;
       var state;
       if (!strm || !strm.state) {
         return Z_STREAM_ERROR;
       }
       state = strm.state;
       if (windowBits < 0) {
-        wrap = 0;
+        wrap2 = 0;
         windowBits = -windowBits;
       } else {
-        wrap = (windowBits >> 4) + 1;
+        wrap2 = (windowBits >> 4) + 1;
         if (windowBits < 48) {
           windowBits &= 15;
         }
@@ -14225,7 +14225,7 @@ var require_inflate = __commonJS({
       if (state.window !== null && state.wbits !== windowBits) {
         state.window = null;
       }
-      state.wrap = wrap;
+      state.wrap = wrap2;
       state.wbits = windowBits;
       return inflateReset(strm);
     }
@@ -17183,6 +17183,30 @@ function fileBase(config, kind, t) {
   return fill(config.names[kind], t);
 }
 
+// src/ui.ts
+var on = () => !process.env.NO_COLOR && process.env.TERM !== "dumb" && (Boolean(process.stdout.isTTY) || Boolean(process.env.FORCE_COLOR));
+var wrap = (open, close) => (s) => on() ? `\x1B[${open}m${s}\x1B[${close}m` : s;
+var bold = wrap("1", "22");
+var dim = wrap("2", "22");
+var white = wrap("97", "39");
+var blue = wrap("38;2;43;59;255", "39");
+var sand = wrap("38;2;230;219;172", "39");
+var badge = wrap("1;97;48;2;43;59;255", "0");
+function initPanel(rows) {
+  const row = (label, value) => `  ${dim(label.padEnd(8))}${value}`;
+  return [
+    "",
+    `  ${badge(" swac ")} ${blue(bold("\u2713\u2713"))} ${bold(white("initialized"))}`,
+    "",
+    row("config", sand(rows.config)),
+    row("output", white(rows.output)),
+    row("profile", rows.profileFound ? `${white(rows.profile)} ${blue("\u2713")}` : `${white(rows.profile)} ${dim("(not found yet)")}`),
+    "",
+    `  ${dim("next")}    ${rows.profileFound ? `${bold("/swac:analyze")} with a posting` : `${bold("/swac:onboard")} to build your profile, or ${bold("swac import <your-cv.pdf>")}`}`,
+    ""
+  ].join("\n");
+}
+
 // src/profile/load.ts
 var import_yaml2 = __toESM(require_dist(), 1);
 import { readFileSync as readFileSync2 } from "node:fs";
@@ -18258,13 +18282,13 @@ var themeColorChange = ({ theme, lighter, darker }) => {
   };
 };
 var toHsl = (hex) => {
-  const [red, green, blue] = [
+  const [red, green, blue2] = [
     0,
     2,
     4
   ].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
-  const max2 = Math.max(red, green, blue);
-  const min = Math.min(red, green, blue);
+  const max2 = Math.max(red, green, blue2);
+  const min = Math.min(red, green, blue2);
   const lightness = (max2 + min) / 2;
   const range2 = max2 - min;
   if (range2 === 0) return {
@@ -18273,7 +18297,7 @@ var toHsl = (hex) => {
     lightness
   };
   return {
-    hue: (max2 === red ? ((green - blue) / range2 + 6) % 6 : max2 === green ? (blue - red) / range2 + 2 : (red - green) / range2 + 4) * 60,
+    hue: (max2 === red ? ((green - blue2) / range2 + 6) % 6 : max2 === green ? (blue2 - red) / range2 + 2 : (red - green) / range2 + 4) * 60,
     saturation: range2 / (1 - Math.abs(2 * lightness - 1)),
     lightness
   };
@@ -18281,7 +18305,7 @@ var toHsl = (hex) => {
 var toHex = ({ hue, saturation, lightness }) => {
   const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
   const second = chroma * (1 - Math.abs(hue / 60 % 2 - 1));
-  const [red, green, blue] = hue < 60 ? [
+  const [red, green, blue2] = hue < 60 ? [
     chroma,
     second,
     0
@@ -18310,7 +18334,7 @@ var toHex = ({ hue, saturation, lightness }) => {
   return [
     red,
     green,
-    blue
+    blue2
   ].map((value) => Math.floor((value + lowest) * 255 + 1e-9).toString(16).padStart(2, "0")).join("").toUpperCase();
 };
 var applyChange = (hex, { tint, shade }) => {
@@ -22071,14 +22095,14 @@ var FontWrapper = class {
       []
     );
     this.options = options;
-    const faces = options.map((font) => FACES.flatMap(({ option, element, bold, italic }) => {
+    const faces = options.map((font) => FACES.flatMap(({ option, element, bold: bold2, italic }) => {
       const data = font[option];
       return data ? [{
         element,
         file: {
           name: font.name,
           data,
-          bold,
+          bold: bold2,
           italic,
           fontKey: uniqueUuid()
         }
@@ -31541,7 +31565,9 @@ async function init(rest) {
   const cfg = { ...profile ? { profile } : {}, output: { dir, layout }, names: { cv: "{Name}-CV", letter: "{Name}-Cover-Letter-{Company}" }, formats: ["pdf", "docx"], defaults: { checkpoint: true } };
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync2(target, (0, import_yaml4.stringify)(cfg));
-  console.log(`wrote ${target}`);
+  const { config } = loadConfig();
+  const profilePath = resolveProfile(config);
+  console.log(initPanel({ config: target, output: `${config.output.dir}/${config.output.layout}`, profile: profilePath, profileFound: existsSync3(profilePath) }));
 }
 async function main(argv) {
   const [cmd, sub, ...rest] = argv;

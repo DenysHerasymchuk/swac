@@ -5,6 +5,7 @@ import { rmSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { stringify } from 'yaml';
 import { applicationDir, fileBase, GLOBAL_CONFIG, loadConfig, LOCAL_CONFIG, resolveProfile, type Config } from './config/config.js';
+import { initPanel } from './ui.js';
 import { loadProfile } from './profile/load.js';
 import { cvFromProfile, type CvDoc } from './render/cvdoc.js';
 import { renderCv } from './render/docx-cv.js';
@@ -73,7 +74,9 @@ async function init(rest: string[]): Promise<void> {
   const cfg = { ...(profile ? { profile } : {}), output: { dir, layout }, names: { cv: '{Name}-CV', letter: '{Name}-Cover-Letter-{Company}' }, formats: ['pdf', 'docx'], defaults: { checkpoint: true } };
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, stringify(cfg));
-  console.log(`wrote ${target}`);
+  const { config } = loadConfig();
+  const profilePath = resolveProfile(config);
+  console.log(initPanel({ config: target, output: `${config.output.dir}/${config.output.layout}`, profile: profilePath, profileFound: existsSync(profilePath) }));
 }
 
 async function main(argv: string[]): Promise<void> {
