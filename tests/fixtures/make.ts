@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Document, Footer, Header, Packer, Paragraph } from 'docx';
+import { Document, Footer, Header, ImageRun, Packer, Paragraph } from 'docx';
 import JSZip from 'jszip';
 import { loadProfile } from '../../src/profile/load.js';
 import { cvFromProfile } from '../../src/render/cvdoc.js';
@@ -78,6 +78,11 @@ export async function makeFixtures(dir: string): Promise<void> {
   execFileSync('soffice', [`-env:UserInstallation=file://${dir}/lo-profile`, '--headless', '--convert-to', 'pdf', '--outdir', dir, ...files], { stdio: 'ignore' });
   // image-only PDF (scanned): rasterise the good CV
   execFileSync('pdftoppm', ['-r', '60', '-png', '-singlefile', join(dir, CV_PDF), join(dir, 'scan')]);
-  execFileSync('magick', [join(dir, 'scan.png'), join(dir, 'scanned-CV.pdf')]);
+  const png = readFileSync(join(dir, 'scan.png'));
+  const scan = new Document({
+    sections: [{ properties: { page: { margin: { top: 0, bottom: 0, left: 0, right: 0 } } }, children: [new Paragraph({ children: [new ImageRun({ type: 'png', data: png, transformation: { width: 793, height: 1122 } })] })] }],
+  });
+  writeFileSync(join(dir, 'scanned-CV.docx'), await Packer.toBuffer(scan));
+  execFileSync('soffice', [`-env:UserInstallation=file://${dir}/lo-profile`, '--headless', '--convert-to', 'pdf', '--outdir', dir, join(dir, 'scanned-CV.docx')], { stdio: 'ignore' });
   copyFileSync(join(ROOT, 'examples/posting-web.md'), join(dir, 'posting-web.md'));
 }
